@@ -35,22 +35,25 @@ function setText(selector: string, value: string) {
   })
 }
 
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
+
 function setImage(url: string) {
   document.querySelectorAll<HTMLImageElement>('[data-live-img]').forEach((img) => {
     const width = Number(img.dataset.liveImg) || 1200
     const next = sized(url, width)
     if (img.src === next)
       return
+    // Decode off-screen first, then swap in one frame: no blank gap, no timer.
     const loader = new Image()
-    loader.decoding = 'async'
-    loader.onload = () => {
-      img.style.opacity = '0'
-      setTimeout(() => {
-        img.src = next
-        img.style.opacity = '1'
-      }, 250)
-    }
     loader.src = next
+    loader.decode().then(() => {
+      if (img.dataset.pending !== next)
+        return
+      img.src = next
+      if (!reduceMotion.matches)
+        img.animate({ opacity: [0.35, 1] }, { duration: 220, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' })
+    }, () => {})
+    img.dataset.pending = next
   })
 }
 
@@ -105,14 +108,18 @@ document.querySelectorAll<HTMLButtonElement>('[data-copy-quote]').forEach((btn) 
     const text = document.querySelector('[data-live-text]')?.textContent?.trim()
     const author = document.querySelector('[data-live-author]')?.textContent?.trim()
     const label = btn.querySelector('[data-copy-label]')
+    let message = 'Copied'
     try {
       await navigator.clipboard.writeText(`“${text}” — ${author}\n\nDaily wisdom with BeWise: ${site.url}`)
-      if (label) {
-        label.textContent = 'Copied'
-        setTimeout(() => (label.textContent = 'Copy quote'), 1800)
-      }
     }
-    catch {}
+    catch {
+      message = 'Copy failed'
+    }
+    if (label) {
+      label.textContent = message
+      clearTimeout(Number(btn.dataset.timer))
+      btn.dataset.timer = String(setTimeout(() => (label.textContent = 'Copy quote'), 1800))
+    }
   })
 })
 
