@@ -149,7 +149,10 @@ onUnmounted(() => {
             {{ t('today.retry') }}
           </button>
         </div>
-        <div v-else class="delayed-in size-10 animate-spin rounded-full border-[3px] border-white/40 border-t-white" />
+        <!-- The fade-in delay sits on a wrapper so it does not replace the spin animation. -->
+        <div v-else class="delayed-in">
+          <div class="size-10 animate-spin rounded-full border-[3px] border-white/40 border-t-white" />
+        </div>
       </div>
       <button
         v-if="status === 'offline' || status === 'first'"

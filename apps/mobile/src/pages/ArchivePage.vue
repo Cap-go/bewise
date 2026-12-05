@@ -179,7 +179,9 @@ onUnmounted(() => {
           </button>
         </li>
         <template v-if="view === 'all' && loading && !quotes.length">
-          <li v-for="i in 5" :key="i" class="delayed-in h-34 animate-pulse rounded-3xl bg-ink-2" />
+          <li v-for="i in 5" :key="i" class="delayed-in">
+            <div class="h-34 animate-pulse rounded-3xl bg-ink-2" />
+          </li>
         </template>
       </ul>
       <div ref="sentinel" class="h-px" />

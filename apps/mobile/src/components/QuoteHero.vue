@@ -140,7 +140,8 @@ async function copy() {
         </p>
       </div>
 
-      <footer class="animate-rise flex items-center gap-3" style="animation-delay: 120ms" @click.stop>
+      <!-- Wraps on narrow screens and at large text sizes so no action gets clipped. -->
+      <footer class="animate-rise flex flex-wrap items-center gap-3" style="animation-delay: 120ms" @click.stop>
         <button
           class="pressable flex h-14 shrink-0 items-center gap-2.5 rounded-full border border-white/20 bg-white/12 pr-5 pl-4 backdrop-blur-xl"
           :aria-label="voted ? t('quote.loved') : t('quote.love')"
@@ -157,7 +158,7 @@ async function copy() {
         <button class="pressable grid size-14 shrink-0 place-items-center rounded-full border border-white/20 bg-white/12 backdrop-blur-xl" :aria-label="t('quote.copy')" @click="copy">
           <svg viewBox="0 0 24 24" class="size-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" /><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></svg>
         </button>
-        <button class="pressable flex h-14 items-center gap-2 rounded-full bg-white px-6 font-semibold text-ink disabled:opacity-60" :disabled="sharing" @click="share">
+        <button class="pressable ms-auto flex h-14 shrink-0 items-center gap-2 rounded-full bg-white px-6 font-semibold text-ink disabled:opacity-60" :disabled="sharing" @click="share">
           <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8" /><polyline points="16 6 12 2 8 6" /><line x1="12" x2="12" y1="2" y2="15" /></svg>
           {{ t('quote.share') }}
         </button>
