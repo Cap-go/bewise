@@ -45,10 +45,10 @@ const columns = [
       columns.map(col => (
         <div>
           <h2 class="text-xs font-semibold tracking-[0.16em] text-white/50 uppercase">{col.title}</h2>
-          <ul class="mt-4 space-y-2.5 text-sm">
+          <ul class="mt-2 text-sm md:mt-4 md:space-y-2.5">
             {col.links.map(link => (
               <li>
-                <a href={link.href} class="text-white/70 transition-colors hover:text-white">
+                <a href={link.href} class="inline-flex min-h-11 items-center text-white/70 transition-colors hover:text-white md:min-h-0">
                   {link.label}
                 </a>
               </li>
