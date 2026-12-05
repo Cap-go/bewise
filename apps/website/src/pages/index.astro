@@ -147,14 +147,17 @@ const icon = {
   <section id="video" class="px-5 pb-8 sm:px-8" aria-labelledby="video-title">
     <div class="mx-auto max-w-6xl">
       <h2 id="video-title" class="sr-only">BeWise in 25 seconds</h2>
-      <figure class="ring-brand mx-auto max-w-[22rem] overflow-hidden rounded-[2rem] bg-ink-2 shadow-[0_40px_120px_-40px_rgb(0_192_255/0.35)] md:max-w-none">
+      <figure class="ring-brand relative mx-auto max-w-[22rem] overflow-hidden rounded-[2rem] bg-ink-2 shadow-[0_40px_120px_-40px_rgb(0_192_255/0.35)] md:max-w-none">
+        <!-- Loads and plays only when scrolled into view; never autoplays under reduced motion. -->
         <video
           class="block aspect-[886/1920] w-full md:aspect-video"
-          autoplay
           muted
           loop
           playsinline
-          preload="metadata"
+          preload="none"
+          poster="/video/bewise-poster.webp"
+          data-promo-video
+          data-poster-portrait="/video/bewise-portrait-poster.webp"
           aria-label="BeWise in 25 seconds: a wise quote every morning, in any language, with themes, a gentle reminder, a home screen widget and the full archive"
         >
           <!-- Phones get the portrait cut: the 16:9 one is too small to read there. -->
@@ -163,6 +166,15 @@ const icon = {
           <source src="/video/bewise.webm" type="video/webm" />
           <source src="/video/bewise.mp4" type="video/mp4" />
         </video>
+        <button
+          type="button"
+          data-promo-toggle
+          aria-label="Play video"
+          class="press absolute right-4 bottom-4 grid size-11 cursor-pointer place-items-center rounded-full border border-white/20 bg-ink/70 text-white backdrop-blur-md hover:bg-ink/90"
+        >
+          <svg data-icon="play" viewBox="0 0 24 24" class="size-5 translate-x-px" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.6-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z" /></svg>
+          <svg data-icon="pause" viewBox="0 0 24 24" class="hidden size-5" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1" /><rect x="14" y="5" width="4" height="14" rx="1" /></svg>
+        </button>
       </figure>
     </div>
   </section>
@@ -458,4 +470,5 @@ const icon = {
 
 <script>
   import '../scripts/live-quote'
+  import '../scripts/promo-video'
 </script>
