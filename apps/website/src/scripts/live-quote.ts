@@ -45,6 +45,9 @@ function setImage(url: string) {
   document.querySelectorAll<HTMLImageElement>('[data-live-img]').forEach((img) => {
     const width = Number(img.dataset.liveImg) || 1200
     const next = sized(url, width)
+    // Record the latest target first, so any older decode still in flight
+    // (including one for a photo the user switched away from) is ignored.
+    img.dataset.pending = next
     if (img.src === next)
       return
     // Not painted yet (lazy, below the fold): just point it at the new photo
@@ -63,7 +66,6 @@ function setImage(url: string) {
       if (!reduceMotion.matches)
         img.animate(fadeIn, fadeTiming)
     }).catch(() => {})
-    img.dataset.pending = next
   })
 }
 

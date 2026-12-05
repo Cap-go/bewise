@@ -6,7 +6,10 @@ const toggle = document.querySelector<HTMLButtonElement>('[data-promo-toggle]')
 if (video && toggle) {
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
   const portrait = window.matchMedia('(max-width: 767px)')
-  let userPaused = reduceMotion.matches
+  // What the visitor asked for with the button; 'auto' follows the motion preference live.
+  let intent: 'auto' | 'play' | 'pause' = 'auto'
+  let inView = false
+  const shouldAutoplay = () => intent === 'play' || (intent === 'auto' && !reduceMotion.matches)
 
   // Set from JS so each device fetches only the poster for the cut it plays.
   video.poster = (portrait.matches ? video.dataset.posterPortrait : video.dataset.poster) ?? ''
@@ -22,18 +25,29 @@ if (video && toggle) {
 
   toggle.addEventListener('click', () => {
     if (video.paused) {
-      userPaused = false
+      intent = 'play'
       void video.play().catch(() => {})
     }
     else {
-      userPaused = true
+      intent = 'pause'
       video.pause()
     }
   })
 
+  // Follow the motion preference live unless the visitor chose with the button.
+  reduceMotion.addEventListener('change', () => {
+    if (intent !== 'auto')
+      return
+    if (reduceMotion.matches)
+      video.pause()
+    else if (inView)
+      void video.play().catch(() => {})
+  })
+
   new IntersectionObserver(([entry]) => {
-    if (entry?.isIntersecting) {
-      if (!userPaused)
+    inView = !!entry?.isIntersecting
+    if (inView) {
+      if (shouldAutoplay())
         void video.play().catch(() => {})
     }
     else if (!video.paused) {
