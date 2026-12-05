@@ -36,6 +36,10 @@ function setText(selector: string, value: string) {
 }
 
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
+const fadeIn: PropertyIndexedKeyframes = {
+  opacity: [0.35, 1],
+}
+const fadeTiming: KeyframeAnimationOptions = { duration: 220, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' }
 
 function setImage(url: string) {
   document.querySelectorAll<HTMLImageElement>('[data-live-img]').forEach((img) => {
@@ -57,8 +61,8 @@ function setImage(url: string) {
         return
       img.src = next
       if (!reduceMotion.matches)
-        img.animate({ opacity: [0.35, 1] }, { duration: 220, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' })
-    }, () => {})
+        img.animate(fadeIn, fadeTiming)
+    }).catch(() => {})
     img.dataset.pending = next
   })
 }
