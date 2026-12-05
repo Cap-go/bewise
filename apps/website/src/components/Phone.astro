@@ -12,6 +12,9 @@ interface Props {
 
 const { screenshot, alt, class: className = '', eager = false } = Astro.props
 const hasShot = !!screenshot && existsSync(join(process.cwd(), 'public', screenshot))
+// A WebP twin next to the JPEG is ~70% smaller; the JPEG stays as the fallback.
+const webp = hasShot ? screenshot.replace(/\.(jpe?g|png)$/, '.webp') : undefined
+const hasWebp = !!webp && webp !== screenshot && existsSync(join(process.cwd(), 'public', webp))
 ---
 
 <div class:list={['w-full [container-type:inline-size]', className]}>
@@ -22,15 +25,19 @@ const hasShot = !!screenshot && existsSync(join(process.cwd(), 'public', screens
     {
       hasShot
         ? (
-            <img
-              src={screenshot}
-              alt={alt}
-              width="1320"
-              height="2868"
-              loading={eager ? 'eager' : 'lazy'}
-              decoding="async"
-              class="h-full w-full object-cover"
-            />
+            <picture>
+              {hasWebp && <source srcset={webp} type="image/webp" />}
+              <img
+                src={screenshot}
+                alt={alt}
+                width="1320"
+                height="2868"
+                loading={eager ? 'eager' : 'lazy'}
+                fetchpriority={eager ? 'high' : 'auto'}
+                decoding={eager ? 'sync' : 'async'}
+                class="h-full w-full object-cover"
+              />
+            </picture>
           )
         : (
             <div role="img" aria-label={alt} class="h-full w-full">
