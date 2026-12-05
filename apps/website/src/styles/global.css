@@ -3,9 +3,84 @@
 @import '@fontsource-variable/fraunces';
 @import '@fontsource-variable/fraunces/wght-italic.css';
 
+/* Metric-matched fallbacks so the web-font swap doesn't reflow text.
+   Ascent/descent come from the font files; size-adjust is the measured
+   rendered-width ratio per weight (Georgia has no 500, and its Bold is
+   narrower than Fraunces 600). */
+@font-face {
+  font-family: 'Fraunces Fallback';
+  src: local('Georgia');
+  font-weight: 100 449;
+  size-adjust: 105.75%;
+  ascent-override: 92.48%;
+  descent-override: 24.11%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Fraunces Fallback';
+  src: local('Georgia');
+  font-weight: 450 549;
+  size-adjust: 107.53%;
+  ascent-override: 90.95%;
+  descent-override: 23.71%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Fraunces Fallback';
+  src: local('Georgia Bold'), local('Georgia-Bold');
+  font-weight: 550 900;
+  size-adjust: 93.46%;
+  ascent-override: 104.64%;
+  descent-override: 27.28%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Fraunces Fallback';
+  src: local('Georgia Italic'), local('Georgia-Italic');
+  font-weight: 100 900;
+  font-style: italic;
+  size-adjust: 89.37%;
+  ascent-override: 109.43%;
+  descent-override: 28.53%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Inter Fallback';
+  src: local('Arial'), local('ArialMT');
+  font-weight: 100 449;
+  size-adjust: 107.54%;
+  ascent-override: 90.08%;
+  descent-override: 22.43%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Inter Fallback';
+  src: local('Arial'), local('ArialMT');
+  font-weight: 450 549;
+  size-adjust: 108.58%;
+  ascent-override: 89.22%;
+  descent-override: 22.22%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Inter Fallback';
+  src: local('Arial Bold'), local('Arial-BoldMT');
+  font-weight: 550 900;
+  size-adjust: 101.60%;
+  ascent-override: 95.35%;
+  descent-override: 23.74%;
+  line-gap-override: 0%;
+}
+
 @theme {
-  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
-  --font-serif: 'Fraunces Variable', ui-serif, Georgia, serif;
+  --font-sans: 'Inter Variable', 'Inter Fallback', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: 'Fraunces Variable', 'Fraunces Fallback', ui-serif, Georgia, serif;
   --color-ink: #0b1016;
   --color-ink-2: #121a23;
   --color-ink-3: #1b2531;
