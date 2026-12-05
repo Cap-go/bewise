@@ -55,7 +55,7 @@ const faqs = [
         <details class="group rounded-2xl border border-white/[0.08] bg-ink-2 transition-colors open:border-white/15 open:bg-ink-3/60" open={i === 0}>
           <summary class="flex cursor-pointer list-none items-center justify-between gap-6 rounded-2xl px-6 py-5 text-left text-[1.05rem] font-semibold [&::-webkit-details-marker]:hidden">
             {f.q}
-            <span class="grid size-8 shrink-0 place-items-center rounded-full border border-white/10 text-white/70 transition-transform duration-300 group-open:rotate-45 motion-reduce:transition-none" aria-hidden="true">
+            <span class="grid size-8 shrink-0 place-items-center rounded-full border border-white/10 text-white/70 transition-transform duration-200 ease-out group-open:rotate-45 motion-reduce:transition-none" aria-hidden="true">
               <svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14" /></svg>
             </span>
           </summary>
@@ -74,7 +74,7 @@ const faqs = [
       </div>
       <a
         href={`mailto:${site.email}?subject=BeWise%20support`}
-        class="inline-flex h-12 shrink-0 items-center gap-2 self-start rounded-full bg-white px-6 font-semibold text-ink transition hover:bg-mint sm:self-auto"
+        class="press inline-flex h-12 shrink-0 items-center gap-2 self-start rounded-full bg-white px-6 font-semibold text-ink hover:bg-mint sm:self-auto"
       >
         <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></svg>
         Email {site.email}

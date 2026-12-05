@@ -3,9 +3,84 @@
 @import '@fontsource-variable/fraunces';
 @import '@fontsource-variable/fraunces/wght-italic.css';
 
+/* Metric-matched fallbacks so the web-font swap doesn't reflow text.
+   Ascent/descent come from the font files; size-adjust is the measured
+   rendered-width ratio per weight (Georgia has no 500, and its Bold is
+   narrower than Fraunces 600). */
+@font-face {
+  font-family: 'Fraunces Fallback';
+  src: local('Georgia');
+  font-weight: 100 449;
+  size-adjust: 105.75%;
+  ascent-override: 92.48%;
+  descent-override: 24.11%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Fraunces Fallback';
+  src: local('Georgia');
+  font-weight: 450 549;
+  size-adjust: 107.53%;
+  ascent-override: 90.95%;
+  descent-override: 23.71%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Fraunces Fallback';
+  src: local('Georgia Bold'), local('Georgia-Bold');
+  font-weight: 550 900;
+  size-adjust: 93.46%;
+  ascent-override: 104.64%;
+  descent-override: 27.28%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Fraunces Fallback';
+  src: local('Georgia Italic'), local('Georgia-Italic');
+  font-weight: 100 900;
+  font-style: italic;
+  size-adjust: 89.37%;
+  ascent-override: 109.43%;
+  descent-override: 28.53%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Inter Fallback';
+  src: local('Arial'), local('ArialMT');
+  font-weight: 100 449;
+  size-adjust: 107.54%;
+  ascent-override: 90.08%;
+  descent-override: 22.43%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Inter Fallback';
+  src: local('Arial'), local('ArialMT');
+  font-weight: 450 549;
+  size-adjust: 108.58%;
+  ascent-override: 89.22%;
+  descent-override: 22.22%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Inter Fallback';
+  src: local('Arial Bold'), local('Arial-BoldMT');
+  font-weight: 550 900;
+  size-adjust: 101.60%;
+  ascent-override: 95.35%;
+  descent-override: 23.74%;
+  line-gap-override: 0%;
+}
+
 @theme {
-  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
-  --font-serif: 'Fraunces Variable', ui-serif, Georgia, serif;
+  --font-sans: 'Inter Variable', 'Inter Fallback', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: 'Fraunces Variable', 'Fraunces Fallback', ui-serif, Georgia, serif;
   --color-ink: #0b1016;
   --color-ink-2: #121a23;
   --color-ink-3: #1b2531;
@@ -15,7 +90,13 @@
   --color-aqua: #00d9f2;
   --color-mint: #a6ffcb;
   --color-rose: #ff5f8f;
-  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Motion tokens. Durations stay short; never ease-in on UI. */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --default-transition-duration: 150ms;
+  --default-transition-timing-function: ease;
 }
 
 @layer base {
@@ -25,6 +106,7 @@
   }
 
   html {
+    -webkit-tap-highlight-color: transparent;
     background: var(--color-ink);
     color: #fff;
     -webkit-font-smoothing: antialiased;
@@ -35,6 +117,18 @@
   body {
     font-family: var(--font-sans);
     font-feature-settings: 'cv11', 'ss01';
+  }
+
+  a,
+  button,
+  summary {
+    touch-action: manipulation;
+  }
+
+  button,
+  summary {
+    -webkit-user-select: none;
+    user-select: none;
   }
 
   ::selection {
@@ -71,6 +165,24 @@
   border: 1px solid rgb(255 255 255 / 0.1);
   backdrop-filter: blur(18px) saturate(1.4);
   -webkit-backdrop-filter: blur(18px) saturate(1.4);
+}
+
+/* Press feedback for buttons and button-like links. Transform only, so it stays on the compositor. */
+@utility press {
+  transition-property: color, background-color, border-color, transform;
+  transition-duration: 150ms;
+  transition-timing-function: var(--ease-out);
+
+  &:active {
+    transform: scale(0.97);
+    transition-duration: 100ms;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &:active {
+      transform: none;
+    }
+  }
 }
 
 @utility font-display {
@@ -110,63 +222,17 @@
   mask-composite: exclude;
 }
 
-/* Entrance animation: progressive enhancement only. */
+/* The one entrance on the site: the hero phone settles into place once.
+   Transform only (no opacity), so it never hides content or delays LCP. */
 @media (prefers-reduced-motion: no-preference) {
   .rise {
-    animation: rise 0.9s var(--ease-out-soft) both;
-    animation-delay: var(--d, 0ms);
-  }
-
-  .float {
-    animation: float 7s ease-in-out infinite;
-  }
-
-  .kenburns {
-    animation: kenburns 24s ease-in-out infinite alternate;
-  }
-
-  .marquee {
-    animation: marquee 40s linear infinite;
-  }
-
-  .marquee-wrap:hover .marquee {
-    animation-play-state: paused;
+    animation: rise 500ms var(--ease-out) both;
   }
 }
 
 @keyframes rise {
   from {
-    opacity: 0;
-    transform: translateY(18px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-@keyframes float {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-10px);
-  }
-}
-
-@keyframes kenburns {
-  from {
-    transform: scale(1.04);
-  }
-  to {
-    transform: scale(1.14) translate(-1.5%, -1%);
-  }
-}
-
-@keyframes marquee {
-  to {
-    transform: translateX(-50%);
+    transform: translateY(16px);
   }
 }
 
@@ -175,6 +241,13 @@
   color: rgb(255 255 255 / 0.78);
   font-size: 1.0625rem;
   line-height: 1.75;
+}
+
+/* Keep running text near 65 characters a line. */
+.prose > p,
+.prose > ul,
+.prose > ol {
+  max-width: 65ch;
 }
 
 .prose > * + * {
@@ -208,11 +281,13 @@
   text-decoration: underline;
   text-decoration-color: rgb(0 217 242 / 0.4);
   text-underline-offset: 3px;
-  transition: text-decoration-color 0.2s;
+  transition: text-decoration-color 150ms ease;
 }
 
-.prose a:hover {
-  text-decoration-color: currentColor;
+@media (hover: hover) and (pointer: fine) {
+  .prose a:hover {
+    text-decoration-color: currentColor;
+  }
 }
 
 .prose strong {

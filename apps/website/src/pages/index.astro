@@ -87,29 +87,26 @@ const icon = {
 
     <div class="mx-auto grid max-w-6xl items-center gap-14 px-5 pt-14 pb-20 sm:px-8 md:pt-20 lg:grid-cols-[1.1fr_0.9fr] lg:gap-10 lg:pt-24 lg:pb-28">
       <div class="text-center lg:text-left">
-        <p class="rise glass inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-[0.8rem] font-medium text-white/80">
-          <span class="relative flex size-2">
-            <span class="absolute inline-flex size-full animate-ping rounded-full bg-mint opacity-60 motion-reduce:hidden"></span>
-            <span class="relative inline-flex size-2 rounded-full bg-mint"></span>
-          </span>
+        <p class="glass inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-[0.8rem] font-medium text-white/80">
+          <span class="size-2 shrink-0 rounded-full bg-mint" aria-hidden="true"></span>
           Free &middot; No account &middot; No ads
         </p>
-        <h1 class="rise font-display mt-6 text-[2.9rem] leading-[1.02] font-semibold text-balance sm:text-6xl lg:text-[4.6rem]" style="--d:80ms">
+        <h1 class="font-display mt-6 text-[2.9rem] leading-[1.02] font-semibold text-balance sm:text-6xl lg:text-[4.6rem]">
           A little wisdom,{' '}
           <span class="text-gradient font-normal italic sm:block">every morning.</span>
         </h1>
-        <p class="rise mx-auto mt-6 max-w-xl text-lg leading-relaxed text-pretty text-white/70 lg:mx-0" style="--d:160ms">
+        <p class="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-pretty text-white/70 lg:mx-0">
           BeWise gives you one beautiful quote a day, set on a full-bleed photograph. Pick your theme, read it in your language, and carry one good thought with you.
         </p>
-        <div class="rise mt-9" style="--d:240ms">
+        <div class="mt-9">
           <StoreButtons class="justify-center lg:justify-start" />
         </div>
-        <dl class="rise mx-auto mt-12 grid max-w-xl grid-cols-2 gap-x-6 gap-y-6 sm:grid-cols-4 lg:mx-0" style="--d:320ms">
+        <dl class="mx-auto mt-12 grid max-w-xl grid-cols-2 gap-x-6 gap-y-6 sm:grid-cols-4 lg:mx-0">
           {
             stats.map(s => (
               <div class="text-center lg:text-left">
                 <dt class="sr-only">{s.label}</dt>
-                <dd class="font-display text-2xl font-semibold whitespace-nowrap">{s.value}</dd>
+                <dd class="font-display text-2xl font-semibold whitespace-nowrap tabular-nums">{s.value}</dd>
                 <dd class="mt-1 text-xs leading-snug text-white/55">{s.label}</dd>
               </div>
             ))
@@ -117,13 +114,11 @@ const icon = {
         </dl>
       </div>
 
-      <div class="rise relative mx-auto w-full max-w-[19rem] sm:max-w-[21rem]" style="--d:200ms">
+      <div class="rise relative mx-auto w-full max-w-[19rem] sm:max-w-[21rem]">
         <div aria-hidden="true" class="bg-brand absolute inset-x-6 top-16 bottom-10 -z-10 rounded-[4rem] opacity-40 blur-3xl"></div>
-        <div class="float">
-          <Phone screenshot="/screenshots/today.jpg" alt="BeWise showing today's quote on a full-bleed photo" eager>
-            <TodayScreen live eager />
-          </Phone>
-        </div>
+        <Phone screenshot="/screenshots/today.jpg" alt="BeWise showing today's quote on a full-bleed photo" eager>
+          <TodayScreen live eager />
+        </Phone>
         <div
           aria-hidden="true"
           class="absolute -top-12 hidden w-64 items-start gap-3 rounded-2xl border border-white/15 bg-[#1a232e]/95 p-3 shadow-2xl shadow-black/50 backdrop-blur-xl sm:-left-32 sm:flex lg:-left-44"
@@ -152,14 +147,17 @@ const icon = {
   <section id="video" class="px-5 pb-8 sm:px-8" aria-labelledby="video-title">
     <div class="mx-auto max-w-6xl">
       <h2 id="video-title" class="sr-only">BeWise in 25 seconds</h2>
-      <figure class="ring-brand mx-auto max-w-[22rem] overflow-hidden rounded-[2rem] bg-ink-2 shadow-[0_40px_120px_-40px_rgb(0_192_255/0.35)] md:max-w-none">
+      <figure class="ring-brand relative mx-auto max-w-[22rem] overflow-hidden rounded-[2rem] bg-ink-2 shadow-[0_40px_120px_-40px_rgb(0_192_255/0.35)] md:max-w-none">
+        <!-- Loads and plays only when scrolled into view; never autoplays under reduced motion. -->
         <video
           class="block aspect-[886/1920] w-full md:aspect-video"
-          autoplay
           muted
           loop
           playsinline
-          preload="metadata"
+          preload="none"
+          data-promo-video
+          data-poster="/video/bewise-poster.webp"
+          data-poster-portrait="/video/bewise-portrait-poster.webp"
           aria-label="BeWise in 25 seconds: a wise quote every morning, in any language, with themes, a gentle reminder, a home screen widget and the full archive"
         >
           <!-- Phones get the portrait cut: the 16:9 one is too small to read there. -->
@@ -168,6 +166,15 @@ const icon = {
           <source src="/video/bewise.webm" type="video/webm" />
           <source src="/video/bewise.mp4" type="video/mp4" />
         </video>
+        <button
+          type="button"
+          data-promo-toggle
+          aria-label="Play video"
+          class="press absolute right-4 bottom-4 grid size-11 cursor-pointer place-items-center rounded-full border border-white/20 bg-ink/70 text-white backdrop-blur-md hover:bg-ink/90"
+        >
+          <svg data-icon="play" viewBox="0 0 24 24" class="size-5 translate-x-px" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.6-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z" /></svg>
+          <svg data-icon="pause" viewBox="0 0 24 24" class="hidden size-5" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1" /><rect x="14" y="5" width="4" height="14" rx="1" /></svg>
+        </button>
       </figure>
     </div>
   </section>
@@ -192,7 +199,7 @@ const icon = {
                   type="button"
                   data-pick-category={c.id}
                   aria-pressed={i === 0 ? 'true' : 'false'}
-                  class="h-10 cursor-pointer rounded-full border border-white/10 px-4 text-sm font-medium text-white/70 transition hover:border-white/25 hover:text-white aria-pressed:border-transparent aria-pressed:bg-white aria-pressed:text-ink"
+                  class="press h-11 cursor-pointer rounded-full border border-white/10 px-4 text-sm font-medium text-white/70 hover:border-white/25 hover:text-white aria-pressed:border-transparent aria-pressed:bg-white aria-pressed:text-ink"
                 >
                   {c.label}
                 </button>
@@ -209,7 +216,7 @@ const icon = {
                 aria-pressed={i === 0 ? 'true' : 'false'}
                 aria-label={l.label}
                 title={l.label}
-                class="h-8 min-w-11 cursor-pointer rounded-full px-3 text-xs font-semibold tracking-wider text-white/60 uppercase transition hover:text-white aria-pressed:bg-white/12 aria-pressed:text-white"
+                class="press h-10 min-w-11 cursor-pointer rounded-full px-3 text-xs font-semibold tracking-wider text-white/60 uppercase hover:text-white aria-pressed:bg-white/12 aria-pressed:text-white"
               >
                 {l.id}
               </button>
@@ -227,7 +234,7 @@ const icon = {
           height="900"
           loading="lazy"
           decoding="async"
-          class="kenburns absolute inset-0 h-full w-full object-cover transition-opacity duration-500"
+          class="absolute inset-0 h-full w-full object-cover"
           data-live-img="1600"
         />
         <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/45 to-black/30"></div>
@@ -236,7 +243,7 @@ const icon = {
             <span class="rounded-full border border-white/25 bg-white/10 px-3.5 py-1.5 font-semibold backdrop-blur-md" data-live-category>Inspiration</span>
             <span class="font-medium text-white/80" data-live-date>Today</span>
           </div>
-          <blockquote class="max-w-4xl transition-opacity duration-300 [html[data-quote-loading]_&]:opacity-60" data-live-lang lang="en">
+          <blockquote class="max-w-4xl transition-opacity duration-150 [html[data-quote-loading]_&]:opacity-60 [html[data-quote-loading]_&]:delay-300" data-live-lang lang="en">
             <QuoteMark class="h-8 w-auto text-aqua sm:h-10" />
             <p class="font-display mt-6 text-[1.85rem] leading-[1.18] font-medium text-balance drop-shadow-[0_2px_24px_rgb(0_0_0/0.4)] sm:text-5xl md:text-[3.4rem]" aria-live="polite" data-live-text data-size="card">
               {q.text}
@@ -254,10 +261,10 @@ const icon = {
             <button
               type="button"
               data-copy-quote
-              class="inline-flex h-11 cursor-pointer items-center gap-2 rounded-full bg-white px-5 text-sm font-semibold text-ink transition hover:bg-mint"
+              class="press inline-flex h-11 min-w-[9.5rem] cursor-pointer items-center justify-center gap-2 rounded-full bg-white px-5 text-sm font-semibold text-ink hover:bg-mint"
             >
               <svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" /><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></svg>
-              <span data-copy-label>Copy quote</span>
+              <span data-copy-label aria-live="polite">Copy quote</span>
             </button>
           </div>
         </div>
@@ -344,22 +351,22 @@ const icon = {
           ))
         }
 
-        <a href="/shortcut" class="group rounded-3xl border border-white/[0.07] bg-ink-2 p-8 transition hover:border-white/20 md:col-span-3">
+        <a href="/shortcut" class="group rounded-3xl border border-white/[0.07] bg-ink-2 p-8 transition-colors hover:border-white/20 md:col-span-3">
           <svg viewBox="0 0 24 24" class="size-7 text-mint" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={icon.lock} /></svg>
           <h3 class="font-display mt-5 text-xl font-semibold">On your lock screen</h3>
           <p class="mt-2 text-white/65">Use the BeWise iOS Shortcut and your personal key to get the daily quote anywhere Shortcuts can run.</p>
           <span class="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-aqua">
             Set up the Shortcut
-            <span aria-hidden="true" class="transition-transform group-hover:translate-x-1">→</span>
+            <span aria-hidden="true" class="transition-transform duration-150 ease-out group-hover:translate-x-1 motion-reduce:transition-none">→</span>
           </span>
         </a>
-        <a href="/privacy" class="group rounded-3xl border border-white/[0.07] bg-ink-2 p-8 transition hover:border-white/20 md:col-span-3">
+        <a href="/privacy" class="group rounded-3xl border border-white/[0.07] bg-ink-2 p-8 transition-colors hover:border-white/20 md:col-span-3">
           <svg viewBox="0 0 24 24" class="size-7 text-sky" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={icon.shield} /></svg>
           <h3 class="font-display mt-5 text-xl font-semibold">Private by design</h3>
           <p class="mt-2 text-white/65">No account, no ads, no tracking SDKs. Just an anonymous ID on your device to remember your settings.</p>
           <span class="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-aqua">
             Read the privacy policy
-            <span aria-hidden="true" class="transition-transform group-hover:translate-x-1">→</span>
+            <span aria-hidden="true" class="transition-transform duration-150 ease-out group-hover:translate-x-1 motion-reduce:transition-none">→</span>
           </span>
         </a>
       </div>
@@ -419,11 +426,11 @@ const icon = {
 <span class="text-white/40">$</span> bun run dev <span class="text-mint/70"># the app, in your browser</span></code></pre>
           </div>
           <div class="mt-8 flex flex-wrap gap-3">
-            <a href={site.github} class="inline-flex h-12 items-center gap-2.5 rounded-full bg-white px-6 font-semibold text-ink transition hover:bg-mint">
+            <a href={site.github} class="press inline-flex h-12 items-center gap-2.5 rounded-full bg-white px-6 font-semibold text-ink hover:bg-mint">
               <svg viewBox="0 0 24 24" class="size-5" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.56-.29-5.25-1.28-5.25-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.7 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z" /></svg>
               View on GitHub
             </a>
-            <a href={site.capgo} class="inline-flex h-12 items-center gap-2 rounded-full border border-white/15 px-6 font-semibold text-white transition hover:border-white/35 hover:bg-white/[0.05]">
+            <a href={site.capgo} class="press inline-flex h-12 items-center gap-2 rounded-full border border-white/15 px-6 font-semibold text-white hover:border-white/35 hover:bg-white/[0.05]">
               Ship like this with Capgo
               <span aria-hidden="true">→</span>
             </a>
@@ -433,10 +440,10 @@ const icon = {
           {
             stack.map(item => (
               <li>
-                <a href={item.href} class="group block h-full rounded-2xl border border-white/[0.08] bg-white/[0.03] p-5 transition hover:border-white/20 hover:bg-white/[0.05]">
+                <a href={item.href} class="group block h-full rounded-2xl border border-white/[0.08] bg-white/[0.03] p-5 transition-colors hover:border-white/20 hover:bg-white/[0.05]">
                   <p class="flex items-start justify-between gap-3 font-semibold break-words">
                     <span class="min-w-0">{item.name}</span>
-                    <span aria-hidden="true" class="text-white/30 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-aqua">↗</span>
+                    <span aria-hidden="true" class="text-white/30 transition-colors group-hover:text-aqua">↗</span>
                   </p>
                   <p class="mt-2 text-sm leading-relaxed text-white/60">{item.text}</p>
                 </a>
@@ -463,4 +470,5 @@ const icon = {
 
 <script>
   import '../scripts/live-quote'
+  import '../scripts/promo-video'
 </script>

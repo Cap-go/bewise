@@ -20,10 +20,10 @@ const { title, description, eyebrow, heading = title, lead, meta } = Astro.props
       <div class="absolute -right-40 -bottom-40 size-[28rem] rounded-full bg-mint/10 blur-[120px]"></div>
     </div>
     <div class="mx-auto max-w-3xl px-5 pt-16 pb-14 sm:px-8 md:pt-24 md:pb-20">
-      <p class="rise text-sm font-semibold tracking-[0.16em] text-aqua uppercase">{eyebrow}</p>
-      <h1 class="rise font-display mt-4 text-[2.6rem] leading-[1.05] font-semibold text-balance sm:text-6xl" style="--d:60ms">{heading}</h1>
-      {lead && <p class="rise mt-6 max-w-2xl text-lg leading-relaxed text-pretty text-white/70" style="--d:120ms">{lead}</p>}
-      {meta && <p class="rise mt-6 text-sm text-white/50" style="--d:160ms">{meta}</p>}
+      <p class="text-sm font-semibold tracking-[0.16em] text-aqua uppercase">{eyebrow}</p>
+      <h1 class="font-display mt-4 text-[2.6rem] leading-[1.05] font-semibold text-balance sm:text-6xl">{heading}</h1>
+      {lead && <p class="mt-6 max-w-2xl text-lg leading-relaxed text-pretty text-white/70">{lead}</p>}
+      {meta && <p class="mt-6 text-sm text-white/50">{meta}</p>}
     </div>
   </section>
   <div class="mx-auto max-w-3xl px-5 py-14 sm:px-8 md:py-20">
