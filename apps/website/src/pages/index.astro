@@ -87,24 +87,21 @@ const icon = {
 
     <div class="mx-auto grid max-w-6xl items-center gap-14 px-5 pt-14 pb-20 sm:px-8 md:pt-20 lg:grid-cols-[1.1fr_0.9fr] lg:gap-10 lg:pt-24 lg:pb-28">
       <div class="text-center lg:text-left">
-        <p class="rise glass inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-[0.8rem] font-medium text-white/80">
-          <span class="relative flex size-2">
-            <span class="absolute inline-flex size-full animate-ping rounded-full bg-mint opacity-60 motion-reduce:hidden"></span>
-            <span class="relative inline-flex size-2 rounded-full bg-mint"></span>
-          </span>
+        <p class="glass inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-[0.8rem] font-medium text-white/80">
+          <span class="size-2 shrink-0 rounded-full bg-mint" aria-hidden="true"></span>
           Free &middot; No account &middot; No ads
         </p>
-        <h1 class="rise font-display mt-6 text-[2.9rem] leading-[1.02] font-semibold text-balance sm:text-6xl lg:text-[4.6rem]" style="--d:80ms">
+        <h1 class="font-display mt-6 text-[2.9rem] leading-[1.02] font-semibold text-balance sm:text-6xl lg:text-[4.6rem]">
           A little wisdom,{' '}
           <span class="text-gradient font-normal italic sm:block">every morning.</span>
         </h1>
-        <p class="rise mx-auto mt-6 max-w-xl text-lg leading-relaxed text-pretty text-white/70 lg:mx-0" style="--d:160ms">
+        <p class="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-pretty text-white/70 lg:mx-0">
           BeWise gives you one beautiful quote a day, set on a full-bleed photograph. Pick your theme, read it in your language, and carry one good thought with you.
         </p>
-        <div class="rise mt-9" style="--d:240ms">
+        <div class="mt-9">
           <StoreButtons class="justify-center lg:justify-start" />
         </div>
-        <dl class="rise mx-auto mt-12 grid max-w-xl grid-cols-2 gap-x-6 gap-y-6 sm:grid-cols-4 lg:mx-0" style="--d:320ms">
+        <dl class="mx-auto mt-12 grid max-w-xl grid-cols-2 gap-x-6 gap-y-6 sm:grid-cols-4 lg:mx-0">
           {
             stats.map(s => (
               <div class="text-center lg:text-left">
@@ -117,13 +114,11 @@ const icon = {
         </dl>
       </div>
 
-      <div class="rise relative mx-auto w-full max-w-[19rem] sm:max-w-[21rem]" style="--d:200ms">
+      <div class="rise relative mx-auto w-full max-w-[19rem] sm:max-w-[21rem]">
         <div aria-hidden="true" class="bg-brand absolute inset-x-6 top-16 bottom-10 -z-10 rounded-[4rem] opacity-40 blur-3xl"></div>
-        <div class="float">
-          <Phone screenshot="/screenshots/today.jpg" alt="BeWise showing today's quote on a full-bleed photo" eager>
-            <TodayScreen live eager />
-          </Phone>
-        </div>
+        <Phone screenshot="/screenshots/today.jpg" alt="BeWise showing today's quote on a full-bleed photo" eager>
+          <TodayScreen live eager />
+        </Phone>
         <div
           aria-hidden="true"
           class="absolute -top-12 hidden w-64 items-start gap-3 rounded-2xl border border-white/15 bg-[#1a232e]/95 p-3 shadow-2xl shadow-black/50 backdrop-blur-xl sm:-left-32 sm:flex lg:-left-44"
@@ -227,7 +222,7 @@ const icon = {
           height="900"
           loading="lazy"
           decoding="async"
-          class="kenburns absolute inset-0 h-full w-full object-cover transition-opacity duration-500"
+          class="absolute inset-0 h-full w-full object-cover"
           data-live-img="1600"
         />
         <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/45 to-black/30"></div>
