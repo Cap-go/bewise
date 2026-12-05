@@ -191,7 +191,7 @@ const icon = {
       </div>
 
       <div class="mt-10 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-        <div class="-mx-5 overflow-x-auto px-5 pb-1 sm:mx-0 sm:px-0" role="group" aria-label="Theme">
+        <div class="-mx-5 overflow-x-auto overscroll-x-contain px-5 pb-1 sm:mx-0 sm:px-0" role="group" aria-label="Theme">
           <div class="flex w-max gap-2">
             {
               showcaseCategories.map((c, i) => (
@@ -383,7 +383,7 @@ const icon = {
         <p class="mt-4 text-lg text-white/65">A few calm screens, a native Liquid Glass tab bar, widgets, and nothing you don’t need.</p>
       </div>
     </div>
-    <ul class="mx-auto mt-14 flex max-w-6xl snap-x snap-mandatory gap-6 overflow-x-auto px-5 pb-6 sm:px-8 lg:grid lg:grid-cols-4 lg:gap-8 lg:overflow-visible">
+    <ul class="mx-auto mt-14 flex max-w-6xl snap-x snap-mandatory gap-6 overflow-x-auto overscroll-x-contain px-5 pb-6 sm:px-8 lg:grid lg:grid-cols-4 lg:gap-8 lg:overflow-visible">
       {
         screens.map((s, i) => (
           <li class:list={['w-[66vw] max-w-[16rem] shrink-0 snap-center lg:w-auto lg:max-w-none', i % 2 === 1 && 'lg:translate-y-10']}>
