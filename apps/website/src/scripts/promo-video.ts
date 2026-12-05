@@ -8,8 +8,8 @@ if (video && toggle) {
   const portrait = window.matchMedia('(max-width: 767px)')
   let userPaused = reduceMotion.matches
 
-  if (portrait.matches && video.dataset.posterPortrait)
-    video.poster = video.dataset.posterPortrait
+  // Set from JS so each device fetches only the poster for the cut it plays.
+  video.poster = (portrait.matches ? video.dataset.posterPortrait : video.dataset.poster) ?? ''
 
   const sync = () => {
     const playing = !video.paused

@@ -43,6 +43,12 @@ function setImage(url: string) {
     const next = sized(url, width)
     if (img.src === next)
       return
+    // Not painted yet (lazy, below the fold): just point it at the new photo
+    // and let the browser load it when it scrolls into view.
+    if (!img.complete || img.naturalWidth === 0) {
+      img.src = next
+      return
+    }
     // Decode off-screen first, then swap in one frame: no blank gap, no timer.
     const loader = new Image()
     loader.src = next
