@@ -168,6 +168,13 @@
   line-height: 1.75;
 }
 
+/* Keep running text near 65 characters a line. */
+.prose > p,
+.prose > ul,
+.prose > ol {
+  max-width: 65ch;
+}
+
 .prose > * + * {
   margin-top: 1.1em;
 }

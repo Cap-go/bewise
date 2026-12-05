@@ -33,10 +33,10 @@ import Logo from './Logo.astro'
       >
         Get the app
       </a>
-      <details class="group relative md:hidden">
+      <details class="group relative md:hidden" data-menu>
         <summary
           class="press grid size-11 cursor-pointer list-none place-items-center rounded-full text-white/80 hover:bg-white/[0.06] active:bg-white/[0.08] [&::-webkit-details-marker]:hidden"
-          aria-label="Open menu"
+          aria-label="Menu"
         >
           <svg viewBox="0 0 24 24" class="size-5 group-open:hidden" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
           <svg viewBox="0 0 24 24" class="hidden size-5 group-open:block" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
@@ -61,3 +61,21 @@ import Logo from './Logo.astro'
     </div>
   </div>
 </header>
+
+<script>
+  // Close the mobile menu on Escape (returning focus), outside tap, or link tap.
+  document.querySelectorAll<HTMLDetailsElement>('[data-menu]').forEach((menu) => {
+    const summary = menu.querySelector('summary')
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && menu.open) {
+        menu.open = false
+        summary?.focus()
+      }
+    })
+    document.addEventListener('click', (e) => {
+      if (menu.open && !menu.contains(e.target as Node))
+        menu.open = false
+    })
+    menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => (menu.open = false)))
+  })
+</script>
