@@ -3,6 +3,15 @@
 @import '@fontsource-variable/fraunces';
 @import '@fontsource-variable/fraunces/wght-italic.css';
 
+/* Hover styles only for a real pointer; touch gets :active feedback instead (no sticky hover after a tap). */
+@custom-variant hover {
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      @slot;
+    }
+  }
+}
+
 /* Metric-matched fallbacks so the web-font swap doesn't reflow text.
    Ascent/descent come from the font files; size-adjust is the measured
    rendered-width ratio per weight (Georgia has no 500, and its Bold is
@@ -117,6 +126,8 @@
   body {
     font-family: var(--font-sans);
     font-feature-settings: 'cv11', 'ss01';
+    /* viewport-fit=cover: keep content clear of the notch in landscape. */
+    padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
   }
 
   a,

@@ -78,7 +78,6 @@ const icon = {
     <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10">
       <div class="absolute -top-40 -left-40 size-[38rem] rounded-full bg-blue/25 blur-[120px]"></div>
       <div class="absolute top-40 -right-32 size-[32rem] rounded-full bg-mint/[0.14] blur-[120px]"></div>
-      <div class="absolute bottom-0 left-1/3 size-[26rem] rounded-full bg-rose/10 blur-[120px]"></div>
       <div
         class="absolute inset-0 [background-image:linear-gradient(rgb(255_255_255/0.035)_1px,transparent_1px),linear-gradient(90deg,rgb(255_255_255/0.035)_1px,transparent_1px)] [background-size:64px_64px] [mask-image:radial-gradient(ellipse_at_center,black_20%,transparent_70%)]"
       >
@@ -89,7 +88,7 @@ const icon = {
       <div class="text-center lg:text-left">
         <p class="glass inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-[0.8rem] font-medium text-white/80">
           <span class="size-2 shrink-0 rounded-full bg-mint" aria-hidden="true"></span>
-          Free &middot; No account &middot; No ads
+          Free forever &middot; No account &middot; No ads
         </p>
         <h1 class="font-display mt-6 text-[2.9rem] leading-[1.02] font-semibold text-balance sm:text-6xl lg:text-[4.6rem]">
           A little wisdom,{' '}
@@ -107,7 +106,7 @@ const icon = {
               <div class="text-center lg:text-left">
                 <dt class="sr-only">{s.label}</dt>
                 <dd class="font-display text-2xl font-semibold whitespace-nowrap tabular-nums">{s.value}</dd>
-                <dd class="mt-1 text-xs leading-snug text-white/55">{s.label}</dd>
+                <dd class="mt-1 text-sm leading-snug text-balance text-white/60">{s.label}</dd>
               </div>
             ))
           }
@@ -191,7 +190,7 @@ const icon = {
       </div>
 
       <div class="mt-10 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-        <div class="-mx-5 overflow-x-auto px-5 pb-1 sm:mx-0 sm:px-0" role="group" aria-label="Theme">
+        <div class="-mx-5 overflow-x-auto overscroll-x-contain px-5 pb-1 sm:mx-0 sm:px-0" role="group" aria-label="Theme">
           <div class="flex w-max gap-2">
             {
               showcaseCategories.map((c, i) => (
@@ -304,14 +303,14 @@ const icon = {
           />
           <div class="absolute inset-0 bg-gradient-to-t from-ink via-ink/50 to-transparent"></div>
           <div class="relative flex h-full min-h-80 flex-col justify-end p-8">
-            <svg viewBox="0 0 24 24" class="size-7 text-mint" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={icon.image} /></svg>
+            <svg viewBox="0 0 24 24" class="size-7 text-aqua" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={icon.image} /></svg>
             <h3 class="font-display mt-4 text-2xl font-semibold">Full-bleed photos</h3>
             <p class="mt-2 text-white/70">Every quote sits on a hand-picked photograph, edge to edge.</p>
           </div>
         </article>
 
         <article class="rounded-3xl border border-white/[0.07] bg-ink-2 p-8 md:col-span-3">
-          <svg viewBox="0 0 24 24" class="size-7 text-sky" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={icon.grid} /></svg>
+          <svg viewBox="0 0 24 24" class="size-7 text-aqua" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={icon.grid} /></svg>
           <h3 class="font-display mt-5 text-2xl font-semibold">9 themes</h3>
           <p class="mt-2 text-white/65">Choose the voice you need this season. Switch any time.</p>
           <ul class="mt-6 flex flex-wrap gap-2" aria-label="Themes">
@@ -319,7 +318,7 @@ const icon = {
           </ul>
         </article>
         <article class="rounded-3xl border border-white/[0.07] bg-ink-2 p-8 md:col-span-3">
-          <svg viewBox="0 0 24 24" class="size-7 text-mint" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={icon.globe} /></svg>
+          <svg viewBox="0 0 24 24" class="size-7 text-aqua" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={icon.globe} /></svg>
           <h3 class="font-display mt-5 text-2xl font-semibold">Your language</h3>
           <p class="mt-2 text-white/65">BeWise follows your phone’s language and translates every quote and screen for you, from Français to 日本語.</p>
           <ul class="mt-6 grid grid-cols-4 gap-2 text-center sm:grid-cols-7" aria-label="Languages">
@@ -336,13 +335,13 @@ const icon = {
 
         {
           [
-            { i: icon.widget, color: 'text-mint', title: 'Home screen widgets', text: 'Today’s quote and its photo on your Home and Lock Screen, refreshed every morning.' },
-            { i: icon.archive, color: 'text-aqua', title: 'The whole archive', text: 'Missed a day? Scroll back through every past quote in your theme.' },
-            { i: icon.bell, color: 'text-rose', title: 'A gentle reminder', text: 'Pick a time and BeWise nudges you once a day. Scheduled on your phone.' },
-            { i: icon.share, color: 'text-sky', title: 'Share as an image', text: 'Turn any quote into a polished card for messages and stories.' },
+            { i: icon.widget, title: 'Home screen widgets', text: 'Today’s quote and its photo on your Home and Lock Screen, refreshed every morning.' },
+            { i: icon.archive, title: 'The whole archive', text: 'Missed a day? Scroll back through every past quote in your theme.' },
+            { i: icon.bell, title: 'A gentle reminder', text: 'Pick a time and BeWise nudges you once a day. Scheduled on your phone.' },
+            { i: icon.share, title: 'Share as an image', text: 'Turn any quote into a polished card for messages and stories.' },
           ].map(f => (
             <article class="rounded-3xl border border-white/[0.07] bg-ink-2 p-8 md:col-span-3">
-              <svg viewBox="0 0 24 24" class:list={['size-7', f.color]} fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <svg viewBox="0 0 24 24" class="size-7 text-aqua" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d={f.i} />
               </svg>
               <h3 class="font-display mt-5 text-xl font-semibold">{f.title}</h3>
@@ -352,7 +351,7 @@ const icon = {
         }
 
         <a href="/shortcut" class="group rounded-3xl border border-white/[0.07] bg-ink-2 p-8 transition-colors hover:border-white/20 md:col-span-3">
-          <svg viewBox="0 0 24 24" class="size-7 text-mint" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={icon.lock} /></svg>
+          <svg viewBox="0 0 24 24" class="size-7 text-aqua" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={icon.lock} /></svg>
           <h3 class="font-display mt-5 text-xl font-semibold">On your lock screen</h3>
           <p class="mt-2 text-white/65">Use the BeWise iOS Shortcut and your personal key to get the daily quote anywhere Shortcuts can run.</p>
           <span class="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-aqua">
@@ -361,7 +360,7 @@ const icon = {
           </span>
         </a>
         <a href="/privacy" class="group rounded-3xl border border-white/[0.07] bg-ink-2 p-8 transition-colors hover:border-white/20 md:col-span-3">
-          <svg viewBox="0 0 24 24" class="size-7 text-sky" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={icon.shield} /></svg>
+          <svg viewBox="0 0 24 24" class="size-7 text-aqua" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={icon.shield} /></svg>
           <h3 class="font-display mt-5 text-xl font-semibold">Private by design</h3>
           <p class="mt-2 text-white/65">No account, no ads, no tracking SDKs. Just an anonymous ID on your device to remember your settings.</p>
           <span class="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-aqua">
@@ -383,7 +382,7 @@ const icon = {
         <p class="mt-4 text-lg text-white/65">A few calm screens, a native Liquid Glass tab bar, widgets, and nothing you don’t need.</p>
       </div>
     </div>
-    <ul class="mx-auto mt-14 flex max-w-6xl snap-x snap-mandatory gap-6 overflow-x-auto px-5 pb-6 sm:px-8 lg:grid lg:grid-cols-4 lg:gap-8 lg:overflow-visible">
+    <ul class="mx-auto mt-14 flex max-w-6xl snap-x snap-mandatory gap-6 overflow-x-auto overscroll-x-contain px-5 pb-6 sm:px-8 lg:grid lg:grid-cols-4 lg:gap-8 lg:overflow-visible">
       {
         screens.map((s, i) => (
           <li class:list={['w-[66vw] max-w-[16rem] shrink-0 snap-center lg:w-auto lg:max-w-none', i % 2 === 1 && 'lg:translate-y-10']}>
@@ -462,7 +461,7 @@ const icon = {
       <h2 id="cta-title" class="font-display mt-8 text-4xl font-semibold text-balance sm:text-6xl">
         Start tomorrow with a <span class="text-gradient italic">better thought.</span>
       </h2>
-      <p class="mx-auto mt-5 max-w-lg text-lg text-white/65">Free, with no sign-up and no ads. Nothing to configure. Open it, read it, carry it.</p>
+      <p class="mx-auto mt-5 max-w-lg text-lg text-white/65">Free forever, with no sign-up and no ads. Nothing to configure. Open it, read it, carry it.</p>
       <StoreButtons center class="mt-10" />
     </div>
   </section>
