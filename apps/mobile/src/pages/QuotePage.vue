@@ -46,7 +46,8 @@ watch(id, load, { immediate: true })
 
 <template>
   <PageShell>
-    <div class="relative flex min-h-full flex-col">
+    <!-- Exactly one screen tall: a long quote scrolls inside the hero, the actions stay in reach. -->
+    <div class="relative flex h-full flex-col">
       <QuoteHero v-if="quote" :key="quote.id" :quote="quote" :eyebrow="t('archive.title')" :category="categoryName(quote.category)" />
       <div v-else class="photo-placeholder grid flex-1 place-items-center px-10 text-center">
         <div v-if="failed" class="space-y-5">
@@ -57,7 +58,7 @@ watch(id, load, { immediate: true })
             {{ t('today.retry') }}
           </button>
         </div>
-        <div v-else class="size-10 animate-spin rounded-full border-[3px] border-white/40 border-t-white" />
+        <div v-else class="delayed-in size-10 animate-spin rounded-full border-[3px] border-white/40 border-t-white" />
       </div>
       <button
         v-if="!isNative"

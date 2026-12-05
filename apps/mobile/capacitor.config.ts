@@ -8,6 +8,10 @@ const config: CapacitorConfig = {
   backgroundColor: '#0b1016',
   ios: {
     contentInset: 'never',
+    // Long press on a link must not open a Safari preview.
+    allowsLinkPreview: false,
+    // Fixed app shell: pages scroll inside <cap-content>, the document itself never does.
+    scrollEnabled: false,
   },
   plugins: {
     CapacitorUpdater: {

@@ -49,8 +49,10 @@ async function toggleReminder() {
   }
   state.reminder = await scheduleReminder(state.reminderTime)
   blocked.value = false
-  if (!state.reminder)
+  if (!state.reminder) {
+    void haptic.error()
     showToast(t('settings.notifDenied'))
+  }
 }
 
 // main.ts re-plans the reminders whenever the time changes.
@@ -63,8 +65,8 @@ async function checkBlocked() {
 }
 
 async function copyKey() {
-  void haptic.tap()
   await Clipboard.write({ string: state.userId })
+  void haptic.success()
   showToast(t('settings.apiKeyCopied'))
 }
 
@@ -76,7 +78,6 @@ async function shortcut() {
 }
 
 async function rate() {
-  void haptic.tap()
   await CapgoInAppReview.requestReview().catch(() => open(STORE_URL))
 }
 
@@ -125,8 +126,8 @@ onMounted(async () => {
 
       <SettingsGroup>
         <SettingsRow :label="t('settings.howItWorks')" :icon="icons.sparkles" tint="#bf5af2" chevron @click="push(router, '/welcome')" />
-        <SettingsRow :label="t('settings.rate')" :icon="icons.star" tint="#ff9f0a" chevron @click="rate" />
-        <SettingsRow :label="t('settings.shareApp')" :icon="icons.share" tint="#30d158" chevron @click="shareApp" />
+        <SettingsRow :label="t('settings.rate')" :icon="icons.star" tint="#ff9f0a" @click="rate" />
+        <SettingsRow :label="t('settings.shareApp')" :icon="icons.share" tint="#30d158" @click="shareApp" />
         <SettingsRow :label="t('settings.support')" :icon="icons.help" tint="#00c0ff" chevron @click="open('https://bewise.love/support')" />
         <SettingsRow :label="t('settings.privacy')" :icon="icons.lock" tint="#8e8e93" chevron @click="open('https://bewise.love/privacy')" />
         <SettingsRow label="GitHub" :icon="icons.code" tint="#24292f" chevron @click="open('https://github.com/Cap-go/bewise')" />
@@ -135,13 +136,13 @@ onMounted(async () => {
       <div class="px-8 text-center">
         <img src="/app-icon.png" alt="" class="mx-auto size-14 rounded-2xl">
         <p class="mt-3 text-sm font-semibold">
-          BeWise {{ pkg.version }}<span v-if="bundle" class="text-white/40"> · {{ bundle }}</span>
+          BeWise {{ pkg.version }}<span v-if="bundle" class="text-white/55"> · {{ bundle }}</span>
         </p>
-        <p class="mt-1 text-[0.8rem] leading-relaxed text-white/40">
+        <p class="mt-1 text-[0.8rem] leading-relaxed text-white/55">
           {{ t('settings.madeBy') }}
         </p>
         <button
-          class="pressable mx-auto mt-5 flex items-center gap-2 rounded-full border border-white/10 bg-white/5 py-1.5 pr-4 pl-1.5 text-[0.85rem] font-semibold text-white/80"
+          class="pressable mx-auto mt-5 flex min-h-11 items-center gap-2 rounded-full border border-white/10 bg-white/5 py-1.5 pr-4 pl-1.5 text-[0.85rem] font-semibold text-white/80"
           @click="open('https://capgo.app/?ref=bewise')"
         >
           <img src="/capgo.svg" alt="" class="size-6 rounded-full">

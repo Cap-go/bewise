@@ -4,10 +4,10 @@ import { toast } from '~/lib/feedback'
 
 <template>
   <Transition
-    enter-from-class="opacity-0 -translate-y-3"
-    leave-to-class="opacity-0 -translate-y-3"
-    enter-active-class="transition duration-300"
-    leave-active-class="transition duration-300"
+    enter-from-class="opacity-0 motion-safe:-translate-y-3"
+    leave-to-class="opacity-0 motion-safe:-translate-y-3"
+    enter-active-class="transition duration-[var(--dur-base)] ease-[var(--ease-out)]"
+    leave-active-class="transition duration-[var(--dur-exit)] ease-[var(--ease-in)]"
   >
     <div
       v-if="toast"

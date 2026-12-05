@@ -16,7 +16,7 @@ const router = useRouter()
     <button
       v-for="tab in TABS"
       :key="tab.id"
-      class="flex flex-1 flex-col items-center gap-0.5 rounded-full py-1.5 text-[0.65rem] font-semibold transition-colors"
+      class="press-dim flex flex-1 flex-col items-center gap-0.5 rounded-full py-1.5 text-[0.65rem] font-semibold"
       :class="route.meta.tab === tab.id ? 'bg-white/10 text-sky' : 'text-white/55'"
       @click="switchTab(router, tab.path)"
     >

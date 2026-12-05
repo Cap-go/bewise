@@ -131,7 +131,8 @@ onUnmounted(() => {
 
 <template>
   <PageShell tab="today">
-    <div class="relative flex min-h-full flex-col">
+    <!-- Exactly one screen tall: a long quote scrolls inside the hero, the actions stay in reach. -->
+    <div class="relative flex h-full flex-col">
       <QuoteHero
         v-if="quote"
         :key="quote.id"
@@ -148,11 +149,11 @@ onUnmounted(() => {
             {{ t('today.retry') }}
           </button>
         </div>
-        <div v-else class="size-10 animate-spin rounded-full border-[3px] border-white/40 border-t-white" />
+        <div v-else class="delayed-in size-10 animate-spin rounded-full border-[3px] border-white/40 border-t-white" />
       </div>
       <button
         v-if="status === 'offline' || status === 'first'"
-        class="absolute inset-x-6 rounded-2xl bg-black/60 px-4 py-2.5 text-center text-sm text-white backdrop-blur-md"
+        class="press-dim absolute inset-x-6 min-h-11 rounded-2xl bg-black/60 px-4 py-2.5 text-center text-sm text-white backdrop-blur-md"
         :style="{ top: 'calc(var(--nav-top) + 70px)' }"
         @click="load"
       >
