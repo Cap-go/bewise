@@ -15,7 +15,13 @@
   --color-aqua: #00d9f2;
   --color-mint: #a6ffcb;
   --color-rose: #ff5f8f;
-  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Motion tokens. Durations stay short; never ease-in on UI. */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --default-transition-duration: 150ms;
+  --default-transition-timing-function: ease;
 }
 
 @layer base {
@@ -25,6 +31,7 @@
   }
 
   html {
+    -webkit-tap-highlight-color: transparent;
     background: var(--color-ink);
     color: #fff;
     -webkit-font-smoothing: antialiased;
@@ -35,6 +42,18 @@
   body {
     font-family: var(--font-sans);
     font-feature-settings: 'cv11', 'ss01';
+  }
+
+  a,
+  button,
+  summary {
+    touch-action: manipulation;
+  }
+
+  button,
+  summary {
+    -webkit-user-select: none;
+    user-select: none;
   }
 
   ::selection {
@@ -71,6 +90,24 @@
   border: 1px solid rgb(255 255 255 / 0.1);
   backdrop-filter: blur(18px) saturate(1.4);
   -webkit-backdrop-filter: blur(18px) saturate(1.4);
+}
+
+/* Press feedback for buttons and button-like links. Transform only, so it stays on the compositor. */
+@utility press {
+  transition-property: color, background-color, border-color, transform;
+  transition-duration: 150ms;
+  transition-timing-function: var(--ease-out);
+
+  &:active {
+    transform: scale(0.97);
+    transition-duration: 100ms;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &:active {
+      transform: none;
+    }
+  }
 }
 
 @utility font-display {
@@ -113,7 +150,7 @@
 /* Entrance animation: progressive enhancement only. */
 @media (prefers-reduced-motion: no-preference) {
   .rise {
-    animation: rise 0.9s var(--ease-out-soft) both;
+    animation: rise 0.9s var(--ease-out) both;
     animation-delay: var(--d, 0ms);
   }
 
@@ -208,11 +245,13 @@
   text-decoration: underline;
   text-decoration-color: rgb(0 217 242 / 0.4);
   text-underline-offset: 3px;
-  transition: text-decoration-color 0.2s;
+  transition: text-decoration-color 150ms ease;
 }
 
-.prose a:hover {
-  text-decoration-color: currentColor;
+@media (hover: hover) and (pointer: fine) {
+  .prose a:hover {
+    text-decoration-color: currentColor;
+  }
 }
 
 .prose strong {
