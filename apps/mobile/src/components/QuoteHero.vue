@@ -50,7 +50,7 @@ async function love(fromDoubleTap = false) {
     void haptic.success()
   }
   else {
-    void haptic.tap()
+    void haptic.select()
   }
   if (on === voted.value || saving)
     return
@@ -60,6 +60,7 @@ async function love(fromDoubleTap = false) {
   const result = await setLoved({ ...props.quote, votes: before }, on).finally(() => saving = false)
   if (result === null) {
     votes.value = before
+    void haptic.error()
     showToast(t('quote.loveFailed'))
   }
   else {
@@ -78,7 +79,6 @@ function onTap() {
 async function share() {
   if (sharing.value)
     return
-  void haptic.tap()
   sharing.value = true
   try {
     await shareQuote(props.quote)
@@ -89,14 +89,15 @@ async function share() {
 }
 
 async function copy() {
-  void haptic.tap()
   await copyQuote(props.quote)
+  void haptic.success()
   showToast(t('quote.copied'))
 }
 </script>
 
 <template>
-  <section class="nav-x relative flex w-full flex-1 flex-col overflow-hidden bg-ink" @click="onTap">
+  <!-- Double tap loves the quote: no text selection or callout on this surface. -->
+  <section class="nav-x relative flex w-full flex-1 flex-col overflow-hidden bg-ink select-none" @click="onTap">
     <div class="photo-placeholder absolute inset-0" />
     <img
       v-if="bg"
@@ -130,18 +131,19 @@ async function copy() {
       <div class="quote-scroll -mx-2 flex min-h-0 flex-1 flex-col overflow-y-auto px-2 pb-8">
         <span class="mt-auto" />
         <span class="text-gradient block font-serif text-[5.5rem] leading-[0.6] font-semibold">“</span>
-        <blockquote class="animate-rise mt-4 font-serif font-medium tracking-[-0.01em] text-balance text-white drop-shadow-[0_2px_18px_rgba(0,0,0,0.35)]" :class="textSize" style="animation-delay: 80ms">
+        <blockquote class="animate-rise mt-4 font-serif font-medium tracking-[-0.01em] text-balance text-white drop-shadow-[0_2px_18px_rgba(0,0,0,0.35)]" :class="textSize" style="animation-delay: 40ms">
           {{ quote.text }}
         </blockquote>
-        <p v-if="quote.author.trim()" class="animate-rise mt-6 flex items-center gap-3 text-base font-medium text-white/85" style="animation-delay: 160ms">
+        <p v-if="quote.author.trim()" class="animate-rise mt-6 flex items-center gap-3 text-base font-medium text-white/85" style="animation-delay: 80ms">
           <span class="h-px w-8 bg-mint/80" />
           {{ quote.author }}
         </p>
       </div>
 
-      <footer class="animate-rise flex items-center gap-3" style="animation-delay: 240ms" @click.stop>
+      <!-- Wraps on narrow screens and at large text sizes so no action gets clipped. -->
+      <footer class="animate-rise flex flex-wrap items-center gap-3" style="animation-delay: 120ms" @click.stop>
         <button
-          class="pressable flex h-14 items-center gap-2.5 rounded-full border border-white/20 bg-white/12 pr-5 pl-4 backdrop-blur-xl"
+          class="pressable flex h-14 shrink-0 items-center gap-2.5 rounded-full border border-white/20 bg-white/12 pr-5 pl-4 backdrop-blur-xl"
           :aria-label="voted ? t('quote.loved') : t('quote.love')"
           :aria-pressed="voted"
           @click="love()"
@@ -153,10 +155,10 @@ async function copy() {
           <span class="min-w-[1.5ch] text-base font-semibold tabular-nums">{{ votes }}</span>
         </button>
         <div class="flex-1" />
-        <button class="pressable grid size-14 place-items-center rounded-full border border-white/20 bg-white/12 backdrop-blur-xl" :aria-label="t('quote.copy')" @click="copy">
+        <button class="pressable grid size-14 shrink-0 place-items-center rounded-full border border-white/20 bg-white/12 backdrop-blur-xl" :aria-label="t('quote.copy')" @click="copy">
           <svg viewBox="0 0 24 24" class="size-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" /><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></svg>
         </button>
-        <button class="pressable flex h-14 items-center gap-2 rounded-full bg-white px-6 font-semibold text-ink disabled:opacity-60" :disabled="sharing" @click="share">
+        <button class="pressable ms-auto flex h-14 shrink-0 items-center gap-2 rounded-full bg-white px-6 font-semibold text-ink disabled:opacity-60" :disabled="sharing" @click="share">
           <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8" /><polyline points="16 6 12 2 8 6" /><line x1="12" x2="12" y1="2" y2="15" /></svg>
           {{ t('quote.share') }}
         </button>
@@ -185,6 +187,21 @@ async function copy() {
 .big-heart {
   animation: big 900ms cubic-bezier(0.2, 0.9, 0.3, 1) forwards;
   filter: drop-shadow(0 10px 30px rgba(255, 95, 143, 0.5));
+}
+@media (prefers-reduced-motion: reduce) {
+  .heart-pop {
+    animation: none;
+  }
+  .burst-ring {
+    display: none;
+  }
+  .big-heart {
+    animation-name: big-fade;
+  }
+}
+@keyframes big-fade {
+  0%, 100% { transform: translate(-50%, -50%); opacity: 0; }
+  25%, 70% { transform: translate(-50%, -50%); opacity: 1; }
 }
 @keyframes pop {
   0% { transform: scale(1); }

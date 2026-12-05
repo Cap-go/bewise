@@ -27,6 +27,14 @@
   --nav-left: max(var(--cap-native-navigation-left, 0px), env(safe-area-inset-left));
   --nav-right: max(var(--cap-native-navigation-right, 0px), env(safe-area-inset-right));
   color-scheme: dark;
+  /* Motion tokens: press feedback, small UI, sheets and pages. Exits run ~25% faster. */
+  --dur-fast: 140ms;
+  --dur-base: 220ms;
+  --dur-slow: 320ms;
+  --dur-exit: 180ms;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.45, 0, 0.25, 1);
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
 }
 
 /* Browser preview: leave room for the web tab bar. */
@@ -46,8 +54,47 @@ body,
   overscroll-behavior: none;
 }
 
+html {
+  /* Never let WebKit inflate text on its own; iOS Dynamic Type is applied in main.ts. */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
 body {
   font-family: var(--font-sans);
+}
+
+/* 16px or more: iOS zooms the page into smaller inputs. */
+input,
+textarea,
+select {
+  font-size: max(16px, 1em);
+}
+
+/* No double-tap zoom wait on anything tappable. */
+button,
+a,
+label,
+[role='button'] {
+  touch-action: manipulation;
+}
+
+/* Native controls never select their label or open a callout on long press.
+   Reading text stays selectable. */
+button,
+[role='button'],
+[role='tab'],
+[role='switch'],
+label {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* Long press on a photo must not offer "Save image" or start a drag. */
+img {
+  -webkit-user-drag: none;
+  -webkit-touch-callout: none;
   user-select: none;
   -webkit-user-select: none;
 }
@@ -106,7 +153,7 @@ cap-content {
 /* Thumbnails fade in once loaded and stay hidden if the photo fails. */
 img.fade-in {
   opacity: 0;
-  transition: opacity 400ms ease;
+  transition: opacity var(--dur-slow) var(--ease-out);
 }
 
 img.fade-in.loaded {
@@ -120,13 +167,29 @@ img.fade-in.loaded {
   color: transparent;
 }
 
-.pressable {
-  transition: transform 160ms ease, opacity 160ms ease;
+.pressable,
+.press-dim {
+  transition: transform var(--dur-fast) var(--ease-out), opacity var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out);
 }
 
 .pressable:active {
   transform: scale(0.96);
   opacity: 0.85;
+}
+
+/* Rows and segments: dim in place instead of shrinking. */
+.press-dim:active {
+  opacity: 0.6;
+}
+
+/* Spinners and skeletons wait 300ms: a load that finishes sooner shows nothing,
+   which feels faster than a flash of spinner. */
+.delayed-in {
+  animation: appear var(--dur-base) var(--ease-out) 300ms both;
+}
+
+@keyframes appear {
+  from { opacity: 0; }
 }
 
 @keyframes kenburns {
@@ -144,12 +207,21 @@ img.fade-in.loaded {
 }
 
 .animate-rise {
-  animation: rise 700ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation: rise 400ms var(--ease-out) both;
 }
 
+/* Keep state changes and fades, drop movement and scaling. */
 @media (prefers-reduced-motion: reduce) {
-  .animate-kenburns,
-  .animate-rise {
+  .animate-kenburns {
     animation: none;
+  }
+
+  .animate-rise {
+    animation-name: appear;
+    animation-duration: var(--dur-base);
+  }
+
+  .pressable:active {
+    transform: none;
   }
 }

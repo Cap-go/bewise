@@ -54,7 +54,7 @@ onMounted(() => {
         <p class="text-sm text-white/55">
           {{ t('explore.error') }}
         </p>
-        <button class="pressable rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-ink" @click="loadCategories">
+        <button class="pressable min-h-11 rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-ink" @click="loadCategories">
           {{ t('today.retry') }}
         </button>
       </div>

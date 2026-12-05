@@ -3,6 +3,7 @@ import { Capacitor } from '@capacitor/core'
 import { LocalNotifications } from '@capacitor/local-notifications'
 import { SplashScreen } from '@capacitor/splash-screen'
 import { StatusBar, Style } from '@capacitor/status-bar'
+import { TextZoom } from '@capacitor/text-zoom'
 import { initTransitions } from '@capgo/capacitor-transitions/vue'
 import { CapacitorUpdater } from '@capgo/capacitor-updater'
 import { createApp, watch } from 'vue'
@@ -19,12 +20,28 @@ import { router } from './router'
 import '@capgo/capacitor-transitions'
 import './style.css'
 
+/**
+ * iOS web views ignore the phone's text size (Dynamic Type): apply it here.
+ * Android web views already follow the system font scale. Capped at 200%,
+ * the size every screen is laid out to reflow at.
+ */
+async function followTextSize() {
+  if (Capacitor.getPlatform() !== 'ios')
+    return
+  try {
+    const { value } = await TextZoom.getPreferred()
+    await TextZoom.set({ value: Math.min(2, Math.max(0.8, value)) })
+  }
+  catch {}
+}
+
 async function start() {
   const native = Capacitor.isNativePlatform()
   if (!native)
     document.documentElement.classList.add('web-chrome')
   else
     void StatusBar.setStyle({ style: Style.Dark }).catch(() => {})
+  void followTextSize()
 
   await loadState(pkg.version)
   trackFirstLaunch()
@@ -57,7 +74,9 @@ async function start() {
 
   if (native) {
     // The phone's language can change while BeWise sits in the background.
+    // So can the text size.
     void CapApp.addListener('resume', async () => {
+      void followTextSize()
       state.lang = await deviceLang()
     })
     // Tapping the daily reminder opens today's quote, wherever the app was left.

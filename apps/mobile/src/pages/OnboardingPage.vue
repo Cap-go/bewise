@@ -39,7 +39,6 @@ function goTo(index: number) {
 }
 
 function next() {
-  void haptic.tap()
   if (step.value < STEPS - 1)
     goTo(step.value + 1)
   else
@@ -58,13 +57,13 @@ function pick(id: string) {
 }
 
 async function enableReminder() {
-  void haptic.tap()
   state.reminder = await scheduleReminder(state.reminderTime)
   if (state.reminder) {
     void haptic.success()
     setTimeout(goTo, 500, 3)
   }
   else {
+    void haptic.error()
     showToast(t('settings.notifDenied'))
   }
 }
@@ -179,7 +178,8 @@ onMounted(() => {
       </div>
 
       <div class="nav-x">
-        <footer class="mx-auto flex w-full max-w-lg items-center gap-4 px-7 pt-3" :style="{ paddingBottom: 'calc(env(safe-area-inset-bottom) + 20px)' }">
+        <!-- Wraps at large text sizes: the main button moves to its own line instead of leaving the screen. -->
+        <footer class="mx-auto flex w-full max-w-lg flex-wrap items-center gap-x-4 gap-y-2 px-7 pt-3" :style="{ paddingBottom: 'calc(env(safe-area-inset-bottom) + 20px)' }">
           <div class="-mx-1.5 flex" role="tablist">
             <button
               v-for="i in STEPS"
@@ -187,7 +187,7 @@ onMounted(() => {
               role="tab"
               :aria-selected="step === i - 1"
               :aria-label="`${i} / ${STEPS}`"
-              class="flex h-11 items-center px-[3px]"
+              class="press-dim flex h-11 items-center px-[3px]"
               @click="goTo(i - 1)"
             >
               <span class="block h-2 rounded-full transition-all duration-300" :class="step === i - 1 ? 'w-6 bg-white' : 'w-2 bg-white/25'" />
@@ -195,10 +195,10 @@ onMounted(() => {
           </div>
           <div class="flex-1" />
           <!-- Down here rather than in a top corner: iPhone Duo puts the status bar on a side edge. -->
-          <button v-if="step < STEPS - 1" class="pressable h-14 rounded-full px-3 text-sm font-semibold text-white/70" @click="finish">
+          <button v-if="step < STEPS - 1" class="pressable min-h-14 shrink-0 rounded-full px-3 text-sm font-semibold text-white/70" @click="finish">
             {{ t('onboarding.skip') }}
           </button>
-          <button class="pressable flex h-14 items-center gap-2 rounded-full bg-white px-7 font-semibold text-ink" @click="next">
+          <button class="pressable ms-auto flex min-h-14 shrink-0 items-center gap-2 rounded-full bg-white px-7 font-semibold text-ink" @click="next">
             {{ step === STEPS - 1 ? t('onboarding.start') : t('onboarding.next') }}
             <svg viewBox="0 0 24 24" class="size-5 rtl:rotate-180" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
           </button>

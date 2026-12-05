@@ -15,5 +15,6 @@ export function showToast(text: string) {
 export const haptic = {
   tap: () => Haptics.impact({ style: ImpactStyle.Light }).catch(() => {}),
   success: () => Haptics.notification({ type: NotificationType.Success }).catch(() => {}),
+  error: () => Haptics.notification({ type: NotificationType.Error }).catch(() => {}),
   select: () => Haptics.selectionChanged().catch(() => {}),
 }

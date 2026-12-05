@@ -26,6 +26,7 @@
     "@capacitor/share": "^8.0.3",
     "@capacitor/splash-screen": "^8.0.2",
     "@capacitor/status-bar": "^8.0.4",
+    "@capacitor/text-zoom": "^8.0.1",
     "@capgo/capacitor-in-app-review": "^8.2.5",
     "@capgo/capacitor-native-navigation": "^8.10.0",
     "@capgo/capacitor-transitions": "^8.3.2",
