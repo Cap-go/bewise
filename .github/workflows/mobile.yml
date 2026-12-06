@@ -160,7 +160,7 @@ jobs:
           if [ "${{ inputs.submit_for_review || 'true' }}" = "true" ]; then review="--submit-to-store-review"; fi
           # Until the Play listing exists (repo variable PLAY_STORE_READY=true), keep the AAB as a download link.
           if [ "${{ matrix.platform }}" = "android" ] && [ "${{ vars.PLAY_STORE_READY }}" != "true" ]; then
-            review="--no-playstore-upload --output-upload --output-retention 7d"
+            review="--no-playstore-upload"
           fi
           # "What's new" comes from store/metadata/<locale>.json (Play uses en-US/fr-FR).
           notes=()
@@ -172,8 +172,11 @@ jobs:
             fi
             notes+=(--store-release-notes-locale "$locale=$(jq -r .whatsNew "$f")")
           done
+          # --output-upload keeps every build on Capgo (iOS also gets a .simulator.ipa,
+          # Android an APK) so it can be installed in the Capgo cloud simulator.
           bunx @capgo/cli@latest build request "$APP_ID" --platform ${{ matrix.platform }} --path . \
             --node-modules ../../node_modules --skip-build-number-bump \
+            --output-upload --output-retention 7d \
             --store-release-name "${{ needs.prepare.outputs.version }}" \
             --store-release-notes "$(jq -r .whatsNew ../../store/metadata/en-GB.json)" \
             "${notes[@]}" $review
