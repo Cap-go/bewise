@@ -127,14 +127,24 @@ jobs:
         run: |
           grep -rl '\.\./\.\./\.\./node_modules/' --include='*.gradle' . | xargs -r sed -i 's#\(\.\./\)\{3,\}node_modules/#../node_modules/#g'
           grep -rh "node_modules" capacitor.settings.gradle | head -3
-      - name: Point the iOS widget at the bundled node_modules
+      - name: Point the iOS widget and plugins at the bundled node_modules
         # The widget extension links CapgoWidgetKitShared from a local Swift
         # package; Capgo rewrites CapApp-SPM paths but not the Xcode project.
+        # Capacitor 9: cap sync points every plugin's Package.swift at
+        # CapApp-SPM/symlinks/capacitor-ios through the workspace root
+        # (../../../apps/mobile/ios/...). The bundle puts node_modules next to
+        # ios/, so make those paths relative to that layout too.
         if: matrix.platform == 'ios'
         working-directory: apps/mobile/ios/App
         run: |
           sed -i -E 's#relativePath = "(\.\./)+node_modules/#relativePath = "../../node_modules/#' App.xcodeproj/project.pbxproj
           grep -n 'relativePath = ".*node_modules' App.xcodeproj/project.pbxproj
+          cd ../..
+          grep -rl --include=Package.swift 'CapApp-SPM/symlinks/' ../../node_modules | while read -r f; do
+            up=$(dirname "${f#../../node_modules/}" | sed -E 's#[^/]+#..#g')
+            sed -i -E "s#path: \"[^\"]*/ios/App/CapApp-SPM/symlinks/#path: \"$up/../ios/App/CapApp-SPM/symlinks/#" "$f"
+          done
+          grep -rh --include=Package.swift 'CapApp-SPM/symlinks/' ../../node_modules | sort | uniq -c
       - name: Capgo Cloud Build and store upload
         working-directory: apps/mobile
         env:
@@ -172,9 +182,12 @@ jobs:
             fi
             notes+=(--store-release-notes-locale "$locale=$(jq -r .whatsNew "$f")")
           done
+          # Capacitor 9 needs Xcode 27.
+          xcode=()
+          if [ "${{ matrix.platform }}" = "ios" ]; then xcode=(--xcode-version 27); fi
           # --output-upload keeps every build on Capgo (iOS also gets a .simulator.ipa,
           # Android an APK) so it can be installed in the Capgo cloud simulator.
-          bunx @capgo/cli@latest build request "$APP_ID" --platform ${{ matrix.platform }} --path . \
+          bunx @capgo/cli@latest build request "$APP_ID" --platform ${{ matrix.platform }} --path . "${xcode[@]}" \
             --node-modules ../../node_modules --skip-build-number-bump \
             --output-upload --output-retention 7d \
             --store-release-name "${{ needs.prepare.outputs.version }}" \
