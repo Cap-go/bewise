@@ -2,9 +2,30 @@
 
 Source of truth for App Store Connect > App Review Information > Notes.
 Neither `store/app-store.ts` nor the Capgo Cloud Build upload in
-`.github/workflows/mobile.yml` sets these notes, so paste the block below into
-that field on every submission. Keep any test steps you add for a given release
-above it.
+`.github/workflows/mobile.yml` sets these notes, so they are entered by hand.
+Keep any test steps you add for a given release above the block.
+
+## When
+
+The notes must be on the version before it reaches App Review. A push to `main`
+that needs a native build uploads it and submits it for review right away, so:
+
+1. Before merging a change that needs a native build, open the app in App Store
+   Connect and check that App Review Information > Notes contains the block
+   below. App Store Connect usually carries App Review Information over from
+   the previous version, but check it every time.
+2. If it is missing, or you are not sure, do not let the push submit: run the
+   **Mobile release** workflow by hand with `submit_for_review` off, paste the
+   block on the new version, then submit it for review from App Store Connect.
+
+## What live updates may ship
+
+Live updates carry bug fixes and small improvements only. A new user-visible
+feature, a new permission or a change to what the app is for ships as a native
+build (**Mobile release** with `release_target: native`) and goes through App
+Review. The notes below and the Settings screen promise this.
+
+## Notes block
 
 ```
 Live updates disclosure (Capgo):
