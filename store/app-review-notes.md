@@ -14,16 +14,30 @@ that needs a native build uploads it and submits it for review right away, so:
    Connect and check that App Review Information > Notes contains the block
    below. App Store Connect usually carries App Review Information over from
    the previous version, but check it every time.
-2. If it is missing, or you are not sure, do not let the push submit: run the
-   **Mobile release** workflow by hand with `submit_for_review` off, paste the
-   block on the new version, then submit it for review from App Store Connect.
+2. If it is missing, or you are not sure, keep the push from releasing: put
+   `[skip ci]` in the merge commit message, so GitHub starts no push workflow
+   (as in a42c835). Then run **Mobile release** by hand with
+   `release_target: native` and `submit_for_review` off, paste the block on
+   the new version, and submit it for review from App Store Connect. For a new
+   feature, also turn `publish_live_update` off (see below).
 
 ## What live updates may ship
 
 Live updates carry bug fixes and small improvements only. A new user-visible
 feature, a new permission or a change to what the app is for ships as a native
-build (**Mobile release** with `release_target: native`) and goes through App
-Review. The notes below and the Settings screen promise this.
+build and goes through App Review. The notes below and the Settings screen
+promise this. To release one:
+
+1. Merge with `[skip ci]` in the merge commit message. Otherwise the push
+   publishes a web-only change as a live update at once. `[skip ci]` also
+   skips the API and website deploys: if the change touches `apps/api`,
+   `apps/translate`, `apps/website` or `en.json`, run those workflows by hand.
+2. Run **Mobile release** by hand with `release_target: native` and
+   `publish_live_update` off, so the new web build is not put on the
+   `Production` channel before App Review (follow "When" above for the notes).
+3. Once App Review approves the build, run **Mobile release** with
+   `release_target: ota`. This makes the approved web build the channel's
+   baseline for the next `capgo build needed` check.
 
 ## Notes block
 

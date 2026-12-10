@@ -47,7 +47,7 @@ Push to `main`:
 | `apps/api/**` | `wrangler deploy` + D1 migrations |
 | `apps/website/**` | `wrangler deploy` of the static site |
 
-Live updates carry bug fixes and small improvements only. New user-visible features, permissions or a change to what the app does go through a native build and App Review (run **Mobile release** with `release_target: native`), as Settings and the App Review notes state.
+Live updates carry bug fixes and small improvements only. New user-visible features, permissions or a change to what the app does go through a native build and App Review, as Settings and the App Review notes state: merge them with `[skip ci]` so the push does not publish a live update, then run **Mobile release** with `release_target: native` and `publish_live_update` off (details in [`store/app-review-notes.md`](store/app-review-notes.md)).
 
 Store listing text and screenshots live in `store/` (`bun store/app-store.ts <version>` pushes them to App Store Connect, `bun store/play-store.ts` to Google Play). "What's new" for each release comes from `store/metadata/*.json`. App Review notes live in [`store/app-review-notes.md`](store/app-review-notes.md): put them in App Store Connect > App Review Information > Notes before each native build reaches App Review (no script sets them; see that file for the order). They disclose Capgo live updates, as App Review Guideline 2.5.19 requires; the app says the same in Settings.
 

@@ -7,5 +7,5 @@
 - Use `--nav-top` / `--nav-bottom` CSS variables for safe spacing, never hardcoded insets.
 - API schema changes go in a new numbered file in `apps/api/migrations/`, applied with `bun --cwd apps/api db:migrate`.
 - Releases: bump `apps/mobile/package.json` version. CI runs `capgo build needed` to choose between an OTA live update and a native store build. Never bump the native version manually for JS-only changes.
-- Live updates are for bug fixes and small improvements only. A new user-visible feature, a new permission or a change to what the app is for ships as a native store build: run the Mobile release workflow with `release_target: native`. The app (Settings > Live updates) and `store/app-review-notes.md` promise this to users and App Review (Guideline 2.5.19).
+- Live updates are for bug fixes and small improvements only. A new user-visible feature, a new permission or a change to what the app is for ships as a native store build: merge it with `[skip ci]` so the push does not publish it as a live update, then run the Mobile release workflow with `release_target: native` and `publish_live_update` off (see `store/app-review-notes.md`). The app (Settings > Live updates) and `store/app-review-notes.md` promise this to users and App Review (Guideline 2.5.19).
 - Validate UI on an iPhone and an iPad simulator before shipping.
