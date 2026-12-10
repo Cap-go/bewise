@@ -36,9 +36,11 @@ promise this. To release one:
    `publish_live_update` off, so the new web build is not put on the
    `Production` channel before App Review (follow "When" above for the notes).
    Tag the commit you built (for example `review-3.0.50`).
-3. Until App Review approves the build, any other push that touches the app
-   would publish the pending feature as a live update. Hold those merges, or
-   merge them with `[skip ci]` too.
+3. Until App Review approves the build, any push that starts **Mobile
+   release** would publish the pending feature as a live update. That is any
+   change to `apps/mobile/**`, `bun.lock` (also changed by API or website
+   dependency updates) or `.github/workflows/mobile.yml`. Hold those merges,
+   or merge them with `[skip ci]` too.
 4. Once App Review approves the build, run **Mobile release** from the tag
    ("Use workflow from" > the tag) with `release_target: ota`. This publishes
    the reviewed web build and makes it the channel's baseline for the next
