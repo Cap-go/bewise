@@ -15,17 +15,24 @@ const config: CapacitorConfig = {
   },
   plugins: {
     CapacitorUpdater: {
-      autoUpdate: true,
+      // Updater 9 removed directUpdate; 'atInstall' applies an update right after a fresh install or store update.
+      autoUpdate: 'atInstall',
       autoSplashscreen: true,
-      directUpdate: 'atInstall',
       version: pkg.version,
     },
     SplashScreen: {
       launchAutoHide: false,
       backgroundColor: '#0b1016',
       showSpinner: false,
+      // Capacitor 9 changed the Android default to 0: keep the 200ms fade the app shipped with.
+      launchFadeOutDuration: 200,
       // show() calls (Capgo autoSplashscreen) draw drawable/splash: never stretch it.
       androidScaleType: 'CENTER_CROP',
+    },
+    SystemBars: {
+      // Capacitor 9 defaults to 'native', which stops injecting --safe-area-inset-*;
+      // src/style.css reads --safe-area-inset-top for the Android large-title padding.
+      insetsHandling: 'css',
     },
     LocalNotifications: {
       smallIcon: 'ic_stat_bewise',

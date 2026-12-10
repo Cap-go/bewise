@@ -7,7 +7,6 @@ android {
   }
 }
 
-apply from: "../capacitor-cordova-android-plugins/cordova.variables.gradle"
 dependencies {
     implementation project(':capacitor-app')
     implementation project(':capacitor-browser')
@@ -20,6 +19,7 @@ dependencies {
     implementation project(':capacitor-share')
     implementation project(':capacitor-splash-screen')
     implementation project(':capacitor-status-bar')
+    implementation project(':capacitor-text-zoom')
     implementation project(':capgo-capacitor-in-app-review')
     implementation project(':capgo-capacitor-native-navigation')
     implementation project(':capgo-capacitor-updater')
