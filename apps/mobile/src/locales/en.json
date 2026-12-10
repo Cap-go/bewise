@@ -65,6 +65,10 @@
     "privacy": "Privacy policy",
     "about": "About",
     "version": "Version",
+    "versionLine": "Version {native}",
+    "updateLine": "update {bundle}",
+    "liveUpdates": "Live updates",
+    "liveUpdatesBody": "BeWise uses Capgo live updates to deliver bug fixes and small improvements between App Store and Google Play releases. Live updates only change the app's web content. New features and permissions always come through a store update.",
     "madeBy": "Open source, built with Capacitor.",
     "madeWith": "Made by Capgo",
     "howItWorks": "How BeWise works"
