@@ -35,9 +35,14 @@ promise this. To release one:
 2. Run **Mobile release** by hand with `release_target: native` and
    `publish_live_update` off, so the new web build is not put on the
    `Production` channel before App Review (follow "When" above for the notes).
-3. Once App Review approves the build, run **Mobile release** with
-   `release_target: ota`. This makes the approved web build the channel's
-   baseline for the next `capgo build needed` check.
+   Tag the commit you built (for example `review-3.0.50`).
+3. Until App Review approves the build, any other push that touches the app
+   would publish the pending feature as a live update. Hold those merges, or
+   merge them with `[skip ci]` too.
+4. Once App Review approves the build, run **Mobile release** from the tag
+   ("Use workflow from" > the tag) with `release_target: ota`. This publishes
+   the reviewed web build and makes it the channel's baseline for the next
+   `capgo build needed` check. Normal pushes can resume after that.
 
 ## Notes block
 
