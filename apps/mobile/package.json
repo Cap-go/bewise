@@ -30,7 +30,7 @@
     "@capgo/capacitor-in-app-review": "^9.0.0",
     "@capgo/capacitor-native-navigation": "^9.2.0",
     "@capgo/capacitor-transitions": "^9.0.2",
-    "@capgo/capacitor-updater": "^9.0.6",
+    "@capgo/capacitor-updater": "^9.1.0",
     "@capgo/capacitor-widget-kit": "^9.0.3",
     "@fontsource-variable/fraunces": "latest",
     "@fontsource-variable/inter": "latest",
