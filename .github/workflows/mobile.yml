@@ -28,6 +28,10 @@ on:
         description: Submit native builds to App Store / Play review
         type: boolean
         default: true
+      publish_live_update:
+        description: After a native build, also publish its web build as a live update (turn off for a new feature until App Review approves it)
+        type: boolean
+        default: true
 
 permissions:
   contents: read
@@ -202,8 +206,12 @@ jobs:
 
   # After a native release, put the same web build on the channel so the next
   # `build needed` check compares against the new native baseline.
+  # A manual run with publish_live_update off skips it, so a new feature reaches
+  # installed apps only through the reviewed store build; run again with
+  # release_target ota once it is approved. (Pushes leave the input unset.)
   baseline-bundle:
     needs: [prepare, native-build]
+    if: format('{0}', inputs.publish_live_update) != 'false'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
