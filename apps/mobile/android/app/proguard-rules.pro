@@ -27,3 +27,6 @@
 -keep class androidx.webkit.WebViewFeature { public static *; }
 -keep class androidx.webkit.WebViewCompat { public static *; }
 -dontwarn io.ionic.backgroundrunner.**
+
+# Room constructs WorkManager's database by reflection during AndroidX startup.
+-keep class androidx.work.impl.WorkDatabase_Impl { public <init>(); }
