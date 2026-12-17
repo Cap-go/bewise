@@ -5,7 +5,6 @@ import { SplashScreen } from '@capacitor/splash-screen'
 import { StatusBar, Style } from '@capacitor/status-bar'
 import { TextZoom } from '@capacitor/text-zoom'
 import { initTransitions } from '@capgo/capacitor-transitions/vue'
-import { CapacitorUpdater } from '@capgo/capacitor-updater'
 import { createApp, watch } from 'vue'
 import pkg from '../package.json'
 import App from './App.vue'
@@ -86,8 +85,6 @@ async function start() {
     })
   }
 
-  // Only now is this bundle known to start: Capgo rolls back an update that never gets here.
-  void CapacitorUpdater.notifyAppReady().catch(() => {})
   // Pages hide the splash once their content is ready; never leave it up if one fails to.
   setTimeout(() => void SplashScreen.hide({ fadeOutDuration: 250 }).catch(() => {}), 4000)
 }

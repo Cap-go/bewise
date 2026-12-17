@@ -1,10 +1,6 @@
 name: Mobile release
 
-# Every push to main that touches the app ships it:
-#   - JS/CSS only           -> Capgo live update (OTA), live in minutes
-#   - native change needed  -> Capgo Cloud Build, uploaded to App Store + Google Play
-# `capgo build needed` compares native dependencies with the bundle on the channel.
-
+# Dispatch native builds explicitly while bundle delivery is disabled.
 on:
   push:
     branches: [main]
@@ -15,10 +11,10 @@ on:
   workflow_dispatch:
     inputs:
       release_target:
-        description: Auto-detect, force a live update or force a native build
+        description: Build a native store binary
         type: choice
-        default: auto
-        options: [auto, ota, native]
+        default: native
+        options: [native]
       platform:
         description: Native platform(s) to build when a native build runs
         type: choice
@@ -27,11 +23,11 @@ on:
       submit_for_review:
         description: Submit native builds to App Store / Play review
         type: boolean
-        default: true
+        default: false
       publish_live_update:
-        description: After a native build, also publish its web build as a live update (turn off for a new feature until App Review approves it)
+        description: Reserved. Keep off while bundle delivery is disabled.
         type: boolean
-        default: true
+        default: false
 
 permissions:
   contents: read
@@ -46,6 +42,7 @@ env:
 
 jobs:
   prepare:
+    if: github.event_name == 'workflow_dispatch' && inputs.release_target == 'native' && !inputs.publish_live_update
     runs-on: ubuntu-latest
     outputs:
       version: ${{ steps.version.outputs.version }}

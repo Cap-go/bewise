@@ -1,5 +1,4 @@
 import type { CapacitorConfig } from '@capacitor/cli'
-import pkg from './package.json' with { type: 'json' }
 
 const config: CapacitorConfig = {
   appId: 'ee.forgr.bewise',
@@ -14,19 +13,12 @@ const config: CapacitorConfig = {
     scrollEnabled: false,
   },
   plugins: {
-    CapacitorUpdater: {
-      // Updater 9 removed directUpdate; 'atInstall' applies an update right after a fresh install or store update.
-      autoUpdate: 'atInstall',
-      autoSplashscreen: true,
-      version: pkg.version,
-    },
     SplashScreen: {
       launchAutoHide: false,
       backgroundColor: '#0b1016',
       showSpinner: false,
       // Capacitor 9 changed the Android default to 0: keep the 200ms fade the app shipped with.
       launchFadeOutDuration: 200,
-      // show() calls (Capgo autoSplashscreen) draw drawable/splash: never stretch it.
       androidScaleType: 'CENTER_CROP',
     },
     SystemBars: {

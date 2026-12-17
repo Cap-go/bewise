@@ -5,7 +5,6 @@ import { Clipboard } from '@capacitor/clipboard'
 import { Capacitor } from '@capacitor/core'
 import { Share } from '@capacitor/share'
 import { CapgoInAppReview } from '@capgo/capacitor-in-app-review'
-import { CapacitorUpdater } from '@capgo/capacitor-updater'
 import { onMounted, onUnmounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
@@ -23,10 +22,7 @@ import pkg from '../../package.json'
 
 const { t } = useI18n()
 const router = useRouter()
-/** Store build version; on native it comes from the binary, not the live-updated package.json. */
 const native = ref(pkg.version)
-/** Version of the installed Capgo live update, empty while the store build's own bundle runs. */
-const bundle = ref('')
 const isIos = Capacitor.getPlatform() === 'ios'
 /** Reminder is on in BeWise but notifications were turned off in system settings. */
 const blocked = ref(false)
@@ -95,9 +91,7 @@ onMounted(async () => {
   void checkBlocked()
   try {
     if (Capacitor.isNativePlatform())
-      native.value = (await CapacitorUpdater.getBuiltinVersion()).version
-    const { bundle: current } = await CapacitorUpdater.current()
-    bundle.value = ['builtin', native.value].includes(current.version) ? '' : current.version
+      native.value = (await App.getInfo()).version
   }
   catch {}
 })
@@ -144,18 +138,10 @@ onMounted(async () => {
           BeWise
         </p>
         <p class="mt-0.5 text-[0.8rem] text-white/55">
-          {{ t('settings.versionLine', { native }) }}<template v-if="bundle">
-            · {{ t('settings.updateLine', { bundle }) }}
-          </template>
+          {{ t('settings.versionLine', { native }) }}
         </p>
         <p class="mt-1 text-[0.8rem] leading-relaxed text-white/55">
           {{ t('settings.madeBy') }}
-        </p>
-        <h2 class="mt-5 text-xs font-semibold tracking-[0.12em] text-white/55 uppercase">
-          {{ t('settings.liveUpdates') }}
-        </h2>
-        <p class="mt-1.5 text-[0.8rem] leading-relaxed text-white/55">
-          {{ t('settings.liveUpdatesBody') }}
         </p>
         <button
           class="pressable mx-auto mt-5 flex min-h-11 items-center gap-2 rounded-full border border-white/10 bg-white/5 py-1.5 pr-4 pl-1.5 text-[0.85rem] font-semibold text-white/80"

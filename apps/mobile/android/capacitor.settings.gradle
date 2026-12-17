@@ -45,8 +45,5 @@ project(':capgo-capacitor-in-app-review').projectDir = new File('../../../node_m
 include ':capgo-capacitor-native-navigation'
 project(':capgo-capacitor-native-navigation').projectDir = new File('../../../node_modules/@capgo/capacitor-native-navigation/android')
 
-include ':capgo-capacitor-updater'
-project(':capgo-capacitor-updater').projectDir = new File('../../../node_modules/@capgo/capacitor-updater/android')
-
 include ':capgo-capacitor-widget-kit'
 project(':capgo-capacitor-widget-kit').projectDir = new File('../../../node_modules/@capgo/capacitor-widget-kit/android')

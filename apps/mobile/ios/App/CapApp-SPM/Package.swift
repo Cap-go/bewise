@@ -26,7 +26,6 @@ let package = Package(
         .package(name: "CapacitorTextZoom", path: "../../../../../node_modules/@capacitor/text-zoom"),
         .package(name: "CapgoCapacitorInAppReview", path: "../../../../../node_modules/@capgo/capacitor-in-app-review"),
         .package(name: "CapgoCapacitorNativeNavigation", path: "../../../../../node_modules/@capgo/capacitor-native-navigation"),
-        .package(name: "CapgoCapacitorUpdater", path: "../../../../../node_modules/@capgo/capacitor-updater"),
         .package(name: "CapgoCapacitorWidgetKit", path: "../../../../../node_modules/@capgo/capacitor-widget-kit")
     ],
     targets: [
@@ -48,7 +47,6 @@ let package = Package(
                 .product(name: "CapacitorTextZoom", package: "CapacitorTextZoom"),
                 .product(name: "CapgoCapacitorInAppReview", package: "CapgoCapacitorInAppReview"),
                 .product(name: "CapgoCapacitorNativeNavigation", package: "CapgoCapacitorNativeNavigation"),
-                .product(name: "CapgoCapacitorUpdater", package: "CapgoCapacitorUpdater"),
                 .product(name: "CapgoCapacitorWidgetKit", package: "CapgoCapacitorWidgetKit")
             ]
         )
